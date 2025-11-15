@@ -1,5 +1,8 @@
 import { prisma } from "@/lib/prisma";
 import Navbar from "./components/Navbar";
+import Link from "next/link";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
 
 const aiRecommendations = [
   {
@@ -29,11 +32,21 @@ const aiRecommendations = [
 ];
 
 export default async function Home() {
+  const session = await getServerSession(authOptions);
   const events = await prisma.event.findMany({
     orderBy: {
       date: "asc",
     },
   });
+
+  const getInitials = (name: string) => {
+    return name
+      .split(" ")
+      .map((n) => n[0])
+      .join("")
+      .toUpperCase()
+      .slice(0, 2);
+  };
 
   return (
     <>
@@ -41,43 +54,45 @@ export default async function Home() {
         <main className="mx-auto max-w-6xl space-y-12">
           <section>
             <div className="space-y-6">
-              <div className="flex flex-wrap items-start justify-between gap-6">
-                <div className="flex-1 min-w-[15rem] rounded-[1.75rem] border border-slate-200 bg-white/90 p-6 shadow-xl mt-4 lg:mt-8">
-                  <div className="mt-4 flex items-center gap-4">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#2563eb] to-[#07d195] text-xl font-semibold text-white">
-                      JD
+              {session && (
+                <div className="flex flex-wrap items-start justify-between gap-6">
+                  <Link href="/profile" className="flex-1 min-w-[15rem] rounded-[1.75rem] border border-slate-200 bg-white/90 p-6 shadow-xl mt-4 lg:mt-8 hover:shadow-2xl transition-shadow cursor-pointer">
+                    <div className="mt-4 flex items-center gap-4">
+                      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#2563eb] to-[#07d195] text-xl font-semibold text-white">
+                        {getInitials(session.user?.name || session.user?.email || "U")}
+                      </div>
+                      <div>
+                        <h2 className="text-2xl font-semibold text-[#0f172a]">{session.user?.name || session.user?.email}</h2>
+                        <p className="text-sm text-slate-500">Community Member</p>
+                      </div>
                     </div>
-                    <div>
-                      <h2 className="text-2xl font-semibold text-[#0f172a]">Jordan Dimitriou</h2>
-                      <p className="text-sm text-slate-500">Community Catalyst</p>
+                    <div className="mt-4 space-y-2 text-sm text-slate-500">
+                      <div className="flex items-center gap-2">
+                        <span aria-hidden>🌍</span>
+                        <span>Athens, Greece</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span aria-hidden>🎯</span>
+                        <span>Active volunteer</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span aria-hidden>💬</span>
+                        <span>"Making a difference in my community."</span>
+                      </div>
                     </div>
-                  </div>
-                  <div className="mt-4 space-y-2 text-sm text-slate-500">
-                    <div className="flex items-center gap-2">
-                      <span aria-hidden>🌍</span>
-                      <span>Koukaki, Athens</span>
+                    <div className="mt-5 grid grid-cols-2 gap-3 text-center text-xs font-semibold text-slate-600">
+                      <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-3">
+                        <p className="text-[0.55rem] uppercase tracking-[0.3em] text-slate-400">Focus</p>
+                        <p className="text-base text-[#0f172a]">Community</p>
+                      </div>
+                      <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-3">
+                        <p className="text-[0.55rem] uppercase tracking-[0.3em] text-slate-400">Points</p>
+                        <p className="text-base text-[#0f172a]">850</p>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <span aria-hidden>🎯</span>
-                      <span>8 active causes · 120 hrs contributed</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span aria-hidden>💬</span>
-                      <span>“Designing pathways for neighbors to thrive.”</span>
-                    </div>
-                  </div>
-                  <div className="mt-5 grid grid-cols-2 gap-3 text-center text-xs font-semibold text-slate-600">
-                    <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-3">
-                      <p className="text-[0.55rem] uppercase tracking-[0.3em] text-slate-400">Focus</p>
-                      <p className="text-base text-[#0f172a]">Arts &amp; Civic</p>
-                    </div>
-                    <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-3">
-                      <p className="text-[0.55rem] uppercase tracking-[0.3em] text-slate-400">Next</p>
-                      <p className="text-base text-[#0f172a]">Green Saturday</p>
-                    </div>
-                  </div>
+                  </Link>
                 </div>
-              </div>
+              )}
 
               <div className="flex-1 min-w-[15rem] rounded-[1.5rem] border border-[#2563eb]/25 bg-white/95 p-6 text-[#0f172a] shadow-lg">
                 <div className="flex items-center justify-between">

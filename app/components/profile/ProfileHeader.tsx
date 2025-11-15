@@ -1,24 +1,23 @@
-"use client";
+import Link from "next/link";
 
 interface ProfileHeaderProps {
   gender: string;
   age: number;
   location: string;
-  onBack?: () => void;
 }
 
-export default function ProfileHeader({ gender, age, location, onBack }: ProfileHeaderProps) {
+export default function ProfileHeader({ gender, age, location }: ProfileHeaderProps) {
   return (
     <div className="flex items-center justify-between px-6 pb-4">
-      <button 
-        onClick={onBack}
+      <Link 
+        href="/"
         className="flex items-center gap-2 text-gray-900 hover:text-gray-600 transition-colors"
       >
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M19 12H5M12 19l-7-7 7-7"/>
         </svg>
-        <span className="text-lg font-medium">{gender}, {age}</span>
-      </button>
+        <span className="text-lg font-medium">{gender}</span>
+      </Link>
       
       <div className="flex items-center gap-2 text-gray-900">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

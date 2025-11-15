@@ -1,6 +1,6 @@
-"use client";
-
-import { useRouter } from "next/navigation";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import { redirect } from "next/navigation";
 import ProfileHeader from "../components/profile/ProfileHeader";
 import ProfileAvatar from "../components/profile/ProfileAvatar";
 import ProfileName from "../components/profile/ProfileName";
@@ -8,18 +8,22 @@ import ProfileBio from "../components/profile/ProfileBio";
 import ProfileSection from "../components/profile/ProfileSection";
 import PointsProgress from "../components/profile/PointsProgress";
 
-export default function ProfilePage() {
-  const router = useRouter();
+export default async function ProfilePage() {
+  const session = await getServerSession(authOptions);
+
+  if (!session) {
+    redirect("/auth/signin");
+  }
 
   const profileData = {
-    gender: "Male",
-    age: 32,
-    location: "Moschato",
-    name: "Panagiotis Papadopoylos",
+    gender: "User",
+    age: 25,
+    location: "Athens",
+    name: session.user?.name || session.user?.email || "User",
     avatar: "",
-    bio: "Heya! My name is Panagiotis and i work as a municipal employee. I love helping people in need. My field of expertise is animal handling and anti-pollution actions. HMU!",
-    occupation: "municipal employee / υπάλληλος του δήμου Μοσχάτο. Εργάζομαι στον τομέα της καθαριότητας των πάρκων",
-    volunteerExperience: "",
+    bio: `Hello! I'm ${session.user?.name || "a community member"} and I'm passionate about making a positive impact in my community through volunteering and helping others.`,
+    occupation: session.user?.job || "Community volunteer",
+    volunteerExperience: "Active participant in local community events",
     points: {
       current: 850,
       nextLevel: 1000,
@@ -44,14 +48,10 @@ export default function ProfilePage() {
             gender={profileData.gender}
             age={profileData.age}
             location={profileData.location}
-            onBack={() => router.back()}
           />
           
           <div className="mt-4">
-          <ProfileName 
-            name={profileData.name}
-            onEdit={() => console.log("Edit profile")}
-          />
+            <ProfileName name={profileData.name} />
           </div>
           
           <ProfileBio bio={profileData.bio} />

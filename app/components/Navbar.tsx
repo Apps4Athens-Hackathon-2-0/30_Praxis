@@ -18,9 +18,9 @@ export default function Navbar() {
             <div className="text-gray-500">Loading...</div>
           ) : session ? (
             <>
-              <span className="text-gray-900">
+              <Link href="/profile" className="text-gray-900 hover:text-gray-600 transition-colors">
                 {session.user?.name || session.user?.email}
-              </span>
+              </Link>
               <button
                 onClick={() => signOut()}
                 className="rounded-lg p-2 text-gray-700 hover:bg-gray-100 transition-colors"
