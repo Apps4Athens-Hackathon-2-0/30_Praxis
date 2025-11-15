@@ -20,6 +20,7 @@ model User {
   email     String   @unique
   password  String
   job       String?
+  type      String   @default("private")
   createdAt DateTime @default(now())
   schedules    listings[]
   @@map("users")
@@ -31,9 +32,11 @@ model listings {
   user_id   String   @db.Uuid
   name      String
   location  String
+  description String
   date      DateTime
+  tags      String?
   createdAt DateTime @default(now())
 
-  @@map("events")
+  @@map("listings")
   @@index([user_id])
 }

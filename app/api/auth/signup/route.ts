@@ -3,9 +3,9 @@ import { prisma } from "@/lib/prisma";
 
 export async function POST(request: Request) {
   try {
-    const { name, email, password, job } = await request.json();
+    const { name, email, password, job, type } = await request.json();
 
-    if (!name || !email || !password) {
+    if (!name || !email || !password || !type) {
       return NextResponse.json(
         { error: "Missing required fields" },
         { status: 400 }
@@ -22,13 +22,13 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
-
     const user = await prisma.user.create({
       data: {
         name,
         email,
         password,
-        job
+        job,
+        type
       },
     });
 
@@ -36,10 +36,10 @@ export async function POST(request: Request) {
       { message: "User created successfully", userId: user.id },
       { status: 201 }
     );
-  } catch (error) {
+  } catch (error: any) {
     console.error("Signup error:", error);
     return NextResponse.json(
-      { error: "Internal server error" },
+      { error: "Internal server error" +error},
       { status: 500 }
     );
   }
