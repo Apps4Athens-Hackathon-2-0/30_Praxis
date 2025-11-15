@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 
 export async function POST(request: Request) {
   try {
-    const { name, email, password } = await request.json();
+    const { name, email, password, job } = await request.json();
 
     if (!name || !email || !password) {
       return NextResponse.json(
@@ -28,6 +28,7 @@ export async function POST(request: Request) {
         name,
         email,
         password,
+        job
       },
     });
 
