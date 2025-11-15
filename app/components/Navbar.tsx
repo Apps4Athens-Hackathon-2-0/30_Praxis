@@ -1,9 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useSession, signOut } from "next-auth/react";
 import Link from "next/link";
-import PraxisLogo from "../local_data/image.png";
 
 export default function Navbar() {
   const { data: session, status } = useSession();
@@ -12,11 +10,9 @@ export default function Navbar() {
     <nav className="fixed bottom-0 left-0 right-0 z-40 w-full border-t border-[#2563eb]/20 bg-white/85 shadow-[0_-4px_20px_rgba(15,23,42,0.08)] backdrop-blur dark:border-[#07d195]/30 dark:bg-gray-900/85">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2">
-          <Image
-            src={PraxisLogo}
-            alt="Praxis logo"
-            className="h-20 w-20 rounded-full object-contain"
-          />
+          <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#02997c]/40 bg-[#e6fff6] text-2xl shadow">
+            🌿
+          </div>
         </Link>
 
         <div className="flex items-center gap-4">

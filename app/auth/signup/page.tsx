@@ -54,24 +54,20 @@ export default function SignUp() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 px-4">
-      <div className="max-w-md w-full bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-            Sign Up
-          </h1>
-          <p className="text-gray-600 dark:text-gray-400">
-            Join Praxis today
-          </p>
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#2563eb]/15 via-[#07d195]/35 to-[#2563eb]/10 p-4 text-[#1f1f1f]">
+      <div className="mx-auto w-full max-w-md rounded-3xl border-2 border-[#02997c]/60 bg-white/95 px-8 py-12 shadow-2xl backdrop-blur-md">
+        <div className="mb-6 flex items-center justify-center gap-3">
+          <div className="rounded-full border border-[#02997c]/30 bg-[#e6fff6] p-3 text-2xl shadow">
+            🌿
+          </div>
+          <p className="text-3xl font-light tracking-[0.45em] uppercase text-[#0f2f4c]">Praxis</p>
         </div>
+        <h1 className="mb-6 text-center text-2xl font-black">Create Account</h1>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
-            <label
-              htmlFor="name"
-              className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-            >
-              Name
+            <label htmlFor="name" className="mb-1 block text-sm font-semibold lowercase">
+              name
             </label>
             <input
               id="name"
@@ -79,17 +75,14 @@ export default function SignUp() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
+              className="w-full rounded-2xl bg-[#d9d9d9] px-4 py-3 text-lg font-semibold text-[#1f1f1f]"
               placeholder="Your name"
             />
           </div>
 
           <div>
-            <label
-              htmlFor="email"
-              className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-            >
-              Email
+            <label htmlFor="email" className="mb-1 block text-sm font-semibold lowercase">
+              e-mail
             </label>
             <input
               id="email"
@@ -97,17 +90,14 @@ export default function SignUp() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
-              placeholder="you@example.com"
+              className="w-full rounded-2xl bg-[#d9d9d9] px-4 py-3 text-lg font-semibold text-[#1f1f1f]"
+              placeholder="your@example.com"
             />
           </div>
 
           <div>
-            <label
-              htmlFor="password"
-              className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-            >
-              Password
+            <label htmlFor="password" className="mb-1 block text-sm font-semibold lowercase">
+              password
             </label>
             <input
               id="password"
@@ -116,13 +106,13 @@ export default function SignUp() {
               onChange={(e) => setPassword(e.target.value)}
               required
               minLength={6}
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
-              placeholder="••••••••"
+              className="w-full rounded-2xl bg-[#d9d9d9] px-4 py-3 text-lg font-semibold text-[#1f1f1f]"
+              placeholder="Create a password"
             />
           </div>
 
           {error && (
-            <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 px-4 py-3 rounded-lg">
+            <div className="rounded-2xl bg-red-300/60 px-4 py-3 text-center text-red-900">
               {error}
             </div>
           )}
@@ -130,22 +120,29 @@ export default function SignUp() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white font-semibold py-2 px-4 rounded-lg transition-colors"
+            className="w-full rounded-2xl bg-[#b4d8cf] py-3 text-lg font-semibold text-[#1f1f1f] hover:bg-[#a9d0c7]"
           >
             {loading ? "Creating account..." : "Sign Up"}
           </button>
         </form>
 
-        <div className="mt-6 text-center">
-          <p className="text-gray-600 dark:text-gray-400">
-            Already have an account?{" "}
-            <Link
-              href="/auth/signin"
-              className="text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 font-semibold"
-            >
-              Sign in
-            </Link>
-          </p>
+        <div className="mt-6 text-center text-sm font-semibold text-[#4c1d95]">
+          Or continue with
+        </div>
+        <div className="mt-4 flex gap-4">
+          <button className="flex-1 rounded-2xl bg-white py-3 text-lg font-semibold shadow">
+            G
+          </button>
+          <button className="flex-1 rounded-2xl bg-white py-3 text-lg font-semibold shadow">
+            f
+          </button>
+        </div>
+
+        <div className="mt-6 text-center text-sm font-semibold">
+          Already have an account?{" "}
+          <Link href="/auth/signin" className="text-[#1f1f1f] underline">
+            Sign in
+          </Link>
         </div>
       </div>
     </div>
