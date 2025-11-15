@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AthensMeet",
-  description: "Discover amazing events in Athens",
+  title: "Praxis",
+  description: "Volunteer in your community, find other like minded people and give back!"
 };
 
 export default function RootLayout({

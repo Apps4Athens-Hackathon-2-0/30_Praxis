@@ -41,7 +41,7 @@ export default function SignIn() {
             Sign In
           </h1>
           <p className="text-gray-600 dark:text-gray-400">
-            Welcome back to AthensMeet
+            Welcome back to Praxis
           </p>
         </div>
 
@@ -113,4 +113,3 @@ export default function SignIn() {
     </div>
   );
 }
-

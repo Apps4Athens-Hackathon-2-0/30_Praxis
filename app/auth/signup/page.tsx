@@ -61,7 +61,7 @@ export default function SignUp() {
             Sign Up
           </h1>
           <p className="text-gray-600 dark:text-gray-400">
-            Join AthensMeet today
+            Join Praxis today
           </p>
         </div>
 
@@ -151,4 +151,3 @@ export default function SignUp() {
     </div>
   );
 }
-

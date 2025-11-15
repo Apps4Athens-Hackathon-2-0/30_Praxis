@@ -1,6 +1,33 @@
 import { prisma } from "@/lib/prisma";
 import Navbar from "./components/Navbar";
 
+const aiRecommendations = [
+  {
+    id: 1,
+    name: "Nikos Papadopoulos",
+    role: "Community Garden Lead",
+    location: "Exarchia, Athens",
+    match: "87% overlap",
+    interest: "Urban Farming Circles",
+  },
+  {
+    id: 2,
+    name: "Ioanna Vlachou",
+    role: "STEM Workshop Host",
+    location: "Kallithea, Athens",
+    match: "81% overlap",
+    interest: "Youth Tech Mentorship",
+  },
+  {
+    id: 3,
+    name: "Kostas Marinakis",
+    role: "Marathon Organiser",
+    location: "Nea Smyrni, Athens",
+    match: "76% overlap",
+    interest: "Charity Run Logistics",
+  },
+];
+
 export default async function Home() {
   const events = await prisma.event.findMany({
     orderBy: {
@@ -10,67 +37,161 @@ export default async function Home() {
 
   return (
     <>
-      <Navbar />
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 py-12 px-4">
-        <main className="max-w-5xl mx-auto">
-        <div className="text-center mb-12">
-          <h1 className="text-5xl font-bold text-gray-900 dark:text-white mb-4">
-            AthensMeet
-          </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-300">
-            Discover amazing events in Athens
-          </p>
-        </div>
-
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {events.map((event: { id: string; name: string; location: string; date: Date }) => (
-            <div
-              key={event.id}
-              className="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
-            >
-              <div className="p-6">
-                <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-3">
-                  {event.name}
-                </h2>
-                <div className="space-y-2">
-                  <div className="flex items-start">
-                    <span className="text-gray-500 dark:text-gray-400 mr-2">
-                      📍
-                    </span>
-                    <p className="text-gray-700 dark:text-gray-300">
-                      {event.location}
-                    </p>
+      <div className="min-h-screen bg-gradient-to-br from-[#07d195]/30 via-[#07d195]/25 to-[#07d195]/35 px-4 pb-24 pt-0 lg:pb-32">
+        <main className="mx-auto max-w-6xl space-y-12">
+          <section>
+            <div className="space-y-6">
+              <div className="flex flex-wrap items-start justify-between gap-6">
+                <div className="flex-1 min-w-[15rem] rounded-[1.75rem] border border-slate-200 bg-white/90 p-6 shadow-xl mt-4 lg:mt-8">
+                  <div className="mt-4 flex items-center gap-4">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#2563eb] to-[#07d195] text-xl font-semibold text-white">
+                      JD
+                    </div>
+                    <div>
+                      <h2 className="text-2xl font-semibold text-[#0f172a]">Jordan Dimitriou</h2>
+                      <p className="text-sm text-slate-500">Community Catalyst</p>
+                    </div>
                   </div>
-                  <div className="flex items-start">
-                    <span className="text-gray-500 dark:text-gray-400 mr-2">
-                      📅
-                    </span>
-                    <p className="text-gray-700 dark:text-gray-300">
-                      {new Date(event.date).toLocaleDateString("en-US", {
-                        weekday: "long",
-                        year: "numeric",
-                        month: "long",
-                        day: "numeric",
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      })}
-                    </p>
+                  <div className="mt-4 space-y-2 text-sm text-slate-500">
+                    <div className="flex items-center gap-2">
+                      <span aria-hidden>🌍</span>
+                      <span>Koukaki, Athens</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span aria-hidden>🎯</span>
+                      <span>8 active causes · 120 hrs contributed</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span aria-hidden>💬</span>
+                      <span>“Designing pathways for neighbors to thrive.”</span>
+                    </div>
+                  </div>
+                  <div className="mt-5 grid grid-cols-2 gap-3 text-center text-xs font-semibold text-slate-600">
+                    <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-3">
+                      <p className="text-[0.55rem] uppercase tracking-[0.3em] text-slate-400">Focus</p>
+                      <p className="text-base text-[#0f172a]">Arts &amp; Civic</p>
+                    </div>
+                    <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-3">
+                      <p className="text-[0.55rem] uppercase tracking-[0.3em] text-slate-400">Next</p>
+                      <p className="text-base text-[#0f172a]">Green Saturday</p>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
 
-        {events.length === 0 && (
-          <div className="text-center py-12">
-            <p className="text-xl text-gray-600 dark:text-gray-400">
-              No events found. Run the seed script to add sample events.
-            </p>
+              <div className="flex-1 min-w-[15rem] rounded-[1.5rem] border border-[#2563eb]/25 bg-white/95 p-6 text-[#0f172a] shadow-lg">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.4em] text-[#2563eb]">AI picks</p>
+                    <h3 className="text-2xl font-semibold text-[#0f1f2b]">Similar volunteers</h3>
+                  </div>
+                  <span className="rounded-full bg-white/80 px-3 py-1 text-xs uppercase tracking-wide text-[#0f2a5f]">
+                    Smart match
+                  </span>
+                </div>
+                <div className="mt-5 space-y-4">
+                  {aiRecommendations.map((rec) => (
+                    <div
+                      key={rec.id}
+                      className="rounded-[1.25rem] border border-[#2563eb]/25 bg-white/95 p-4 text-[#0f172a] shadow-sm"
+                    >
+                      <p className="text-sm uppercase tracking-[0.4em] text-[#2563eb]">
+                        {rec.match}
+                      </p>
+                      <div className="mt-2 flex items-center justify-between">
+                        <div>
+                          <p className="text-lg font-semibold">{rec.name}</p>
+                          <p className="text-sm text-slate-600">{rec.role}</p>
+                        </div>
+                        <span className="text-sm text-slate-500">{rec.location}</span>
+                      </div>
+                      <p className="mt-3 text-sm text-slate-600">{rec.interest}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div className="rounded-[1.5rem] border border-[#2563eb]/20 bg-white/90 p-6 shadow-lg">
+            <div>
+              <p className="text-xs uppercase tracking-[0.4em] text-slate-500">Featured Meetups</p>
+              <h3 className="text-2xl font-semibold text-[#0f172a]">
+                Curated gatherings happening next
+              </h3>
+            </div>
+            <div className="mt-6 space-y-4">
+              {events.slice(0, 3).map((event: { id: string; name: string; location: string; date: Date }) => {
+                const eventDate = new Date(event.date);
+                const diffHours = Math.round((eventDate.getTime() - Date.now()) / 36e5);
+                const relativeLabel =
+                  diffHours === 0
+                    ? "Today"
+                    : diffHours > 0
+                      ? diffHours >= 24
+                        ? `In ${Math.round(diffHours / 24)} day(s)`
+                        : `In ${diffHours} hour(s)`
+                      : diffHours <= -24
+                        ? `${Math.abs(Math.round(diffHours / 24))} day(s) ago`
+                        : `${Math.abs(diffHours)} hour(s) ago`;
+                return (
+                  <article
+                    key={event.id}
+                    className="rounded-[1.1rem] border border-slate-200 bg-slate-100/70 p-5 text-[#0f172a] shadow-sm"
+                  >
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <p className="text-[0.65rem] uppercase tracking-[0.4em] text-slate-500">
+                          Meetup
+                        </p>
+                        <h4 className="text-lg font-semibold">{event.name}</h4>
+                      </div>
+                      <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-600">
+                        <span aria-hidden>📍</span>
+                        {event.location}
+                      </span>
+                    </div>
+                    <p className="mt-3 text-sm text-slate-600">
+                      Connect with locals in {event.location} during this gathering and grow the
+                      Praxis network together.
+                    </p>
+                    <div className="mt-4 flex items-center justify-between text-xs font-semibold text-slate-500">
+                      <div className="flex items-center gap-2">
+                        <span aria-hidden>🕒</span>
+                        <span>
+                          {eventDate.toLocaleDateString("en-US", {
+                            weekday: "short",
+                            month: "short",
+                            day: "numeric",
+                          })}
+                          ,{" "}
+                          {eventDate.toLocaleTimeString("en-US", {
+                            hour: "numeric",
+                            minute: "2-digit",
+                          })}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2 text-xs text-slate-500">
+                        <span aria-hidden>🗓️</span>
+                        <span>{relativeLabel}</span>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
           </div>
-        )}
+
+          {events.length === 0 && (
+            <div className="py-12 text-center">
+              <p className="text-xl text-[#0f172a] dark:text-gray-200">
+                No events found. Run the seed script to add sample events.
+              </p>
+            </div>
+          )}
         </main>
       </div>
+      <Navbar />
     </>
   );
 }
