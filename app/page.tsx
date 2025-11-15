@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import Navbar from "./components/Navbar";
 
 export default async function Home() {
   const events = await prisma.event.findMany({
@@ -8,8 +9,10 @@ export default async function Home() {
   });
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 py-12 px-4">
-      <main className="max-w-5xl mx-auto">
+    <>
+      <Navbar />
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 py-12 px-4">
+        <main className="max-w-5xl mx-auto">
         <div className="text-center mb-12">
           <h1 className="text-5xl font-bold text-gray-900 dark:text-white mb-4">
             AthensMeet
@@ -66,7 +69,8 @@ export default async function Home() {
             </p>
           </div>
         )}
-      </main>
-    </div>
+        </main>
+      </div>
+    </>
   );
 }
