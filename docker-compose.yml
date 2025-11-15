@@ -4,14 +4,16 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        - DATABASE_URL=postgresql://postgres:admin@postgres:5432/athensmeet
+        - DATABASE_URL=${DATABASE_URL:-postgresql://postgres:admin@postgres:5432/athensmeet}
     ports:
       - "3000:3000"
     depends_on:
       - postgres
     environment:
-      - DATABASE_URL=postgresql://postgres:admin@postgres:5432/athensmeet
-      - NODE_ENV=development
+      - DATABASE_URL=${DATABASE_URL:-postgresql://postgres:admin@postgres:5432/athensmeet}
+      - NODE_ENV=${NODE_ENV:-development}
+      - NEXTAUTH_URL=${NEXTAUTH_URL:-http://localhost:3000}
+      - NEXTAUTH_SECRET=${NEXTAUTH_SECRET:-your-secret-key-change-in-production}
     networks:
       - app-network
 
@@ -21,9 +23,9 @@ services:
     ports:
       - "5432:5432"
     environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=admin
-      - POSTGRES_DB=athensmeet
+      - POSTGRES_USER=${POSTGRES_USER:-postgres}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-admin}
+      - POSTGRES_DB=${POSTGRES_DB:-athensmeet}
     volumes:
       - pgdata:/var/lib/postgresql/data
     networks:
