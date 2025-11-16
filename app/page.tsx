@@ -167,8 +167,7 @@ export default async function Home() {
                       </span>
                     </div>
                     <p className="mt-3 text-sm text-slate-600">
-                      Connect with locals in {listing.location} during this gathering and grow the
-                      
+                      Ελάτε μαζί μας για να καθαρίσουμε μία από τις ομορφότερες παραλίες της Αττικής! Μετά τον καθαρισμό, θα ακολουθήσει σύντομη ενημέρωση για τη θαλάσσια ρύπανση και την ανακύκλωση.
                     </p>
                     <div className="mt-4 flex items-center justify-between text-xs font-semibold text-slate-500">
                       <div className="flex items-center gap-2">
