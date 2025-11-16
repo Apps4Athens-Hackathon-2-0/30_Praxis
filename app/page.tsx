@@ -232,99 +232,64 @@ export default async function Home() {
               </h3>
             </div>
             <div className="mt-6 space-y-4">
-              {(() => {
-                const dbOpportunities = listings.slice(0, 3).map((listing) => {
-                  const organizer = normalizeOrganizerType((listing as any).user?.type);
-                  const tags = tagList((listing as any).tags);
-                  return {
-                    id: listing.id,
-                    name: listing.name,
-                    location: listing.location,
-                    date: new Date(listing.date),
-                    organizerLabel: organizer,
-                    tags,
-                    description:
-                      listing.description?.trim() ||
-                      `Εθελοντική δράση από ${organizer.toLowerCase()} στην περιοχή ${listing.location}.`,
-                  };
-                });
-
-                const opportunitiesToShow = dbOpportunities.length ? dbOpportunities : sampleOpportunities;
-
-                return opportunitiesToShow.map((listing) => {
-                  const listingDate = new Date(listing.date);
-                  const diffHours = Math.round((listingDate.getTime() - Date.now()) / 36e5);
-                  const relativeLabel =
-                    diffHours === 0
-                      ? "Σήμερα"
-                      : diffHours > 0
-                        ? diffHours >= 24
-                          ? `Σε ${Math.round(diffHours / 24)} ημέρες`
-                          : `Σε ${diffHours} ώρες`
-                        : diffHours <= -24
-                          ? `Πριν ${Math.abs(Math.round(diffHours / 24))} ημέρες`
-                          : `Πριν ${Math.abs(diffHours)} ώρες`;
-
-                  return (
-                    <article
-                      key={listing.id}
-                      className="rounded-[1.1rem] border border-slate-200 bg-slate-100/70 p-5 text-[#0f172a] shadow-sm"
-                    >
-                      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                        <div>
-                          <p className="text-[0.65rem] uppercase tracking-[0.4em] text-slate-500">
-                            Εθελοντική ευκαιρία
-                          </p>
-                          <h4 className="text-lg font-semibold">{listing.name}</h4>
-                          <div className="mt-2 flex flex-wrap gap-2 text-xs font-semibold text-slate-600">
-                            <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1">
-                              <span aria-hidden>📍</span>
-                              {listing.location}
-                            </span>
-                            <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1">
-                              <span aria-hidden>🧭</span>
-                              {listing.organizerLabel}
-                            </span>
-                            {(listing.tags || []).slice(0, 2).map((tag) => (
-                              <span
-                                key={tag}
-                                className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1"
-                              >
-                                <span aria-hidden>🏷️</span>
-                                {tag}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
+              {listings.slice(0, 3).map((listing: { id: string; name: string; location: string; date: Date }) => {
+                const listingDate = new Date(listing.date);
+                const diffHours = Math.round((listingDate.getTime() - Date.now()) / 36e5);
+                const relativeLabel =
+                  diffHours === 0
+                    ? "Σήμερα"
+                    : diffHours > 0
+                      ? diffHours >= 24
+                        ? `Σε ${Math.round(diffHours / 24)} ημέρες`
+                        : `Σε ${diffHours} ώρες`
+                      : diffHours <= -24
+                        ? `Πριν ${Math.abs(Math.round(diffHours / 24))} ημέρες`
+                        : `Πριν ${Math.abs(diffHours)} ώρες`;
+                return (
+                  <Link
+                    key={listing.id}
+                    href={`/listings/${listing.id}`}
+                    className="block rounded-[1.1rem] border border-slate-200 bg-slate-100/70 p-5 text-[#0f172a] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                  >
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <p className="text-[0.65rem] uppercase tracking-[0.4em] text-slate-500">
+                          Συνάντηση
+                        </p>
+                        <h4 className="text-lg font-semibold">{listing.name}</h4>
                       </div>
-                      <p className="mt-3 text-sm text-slate-600">
-                        {listing.description}
-                      </p>
-                      <div className="mt-4 flex items-center justify-between text-xs font-semibold text-slate-500">
-                        <div className="flex items-center gap-2">
-                          <span aria-hidden>🕒</span>
-                          <span>
-                            {listingDate.toLocaleDateString("el-GR", {
-                              weekday: "short",
-                              month: "short",
-                              day: "numeric",
-                            })}
-                            ,{" "}
-                            {listingDate.toLocaleTimeString("el-GR", {
-                              hour: "numeric",
-                              minute: "2-digit",
-                            })}
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-2 text-xs text-slate-500">
-                          <span aria-hidden>🗓️</span>
-                          <span>{relativeLabel}</span>
-                        </div>
+                      <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-600">
+                        <span aria-hidden>📍</span>
+                        {listing.location}
+                      </span>
+                    </div>
+                    <p className="mt-3 text-sm text-slate-600">
+                      Ελάτε μαζί μας για να καθαρίσουμε μία από τις ομορφότερες παραλίες της Αττικής! Μετά τον καθαρισμό, θα ακολουθήσει σύντομη ενημέρωση για τη θαλάσσια ρύπανση και την ανακύκλωση.
+                    </p>
+                    <div className="mt-4 flex items-center justify-between text-xs font-semibold text-slate-500">
+                      <div className="flex items-center gap-2">
+                        <span aria-hidden>🕒</span>
+                        <span>
+                          {listingDate.toLocaleDateString("el-GR", {
+                            weekday: "short",
+                            month: "short",
+                            day: "numeric",
+                          })}
+                          ,{" "}
+                          {listingDate.toLocaleTimeString("el-GR", {
+                            hour: "numeric",
+                            minute: "2-digit",
+                          })}
+                        </span>
                       </div>
-                    </article>
-                  );
-                });
-              })()}
+                      <div className="flex items-center gap-2 text-xs text-slate-500">
+                        <span aria-hidden>🗓️</span>
+                        <span>{relativeLabel}</span>
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
             <div className="mt-6 flex items-center justify-center gap-3">
               <Link href="/listings/new" className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#2563eb] via-[#3eb8c7] to-[#07d195] px-9 py-3 text-base font-semibold text-white shadow-lg transition-all hover:scale-[1.02]">

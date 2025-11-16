@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 
 type ListingWithUser = {
   id: string;
@@ -210,9 +211,10 @@ export default function ListingsFilterPanel({ listings }: ListingsFilterPanelPro
           const organizer = organizerLabel(listing.user?.type);
 
           return (
-            <article
+            <Link
               key={listing.id}
-              className="rounded-[1.25rem] border border-[#2563eb]/15 bg-white/95 p-4 shadow-lg"
+              href={`/listings/${listing.id}`}
+              className="block rounded-[1.25rem] border border-[#2563eb]/15 bg-white/95 p-4 shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl"
             >
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div className="space-y-1">
@@ -237,9 +239,9 @@ export default function ListingsFilterPanel({ listings }: ListingsFilterPanelPro
 
               {tags.length > 0 && (
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {tags.map((tag) => (
+                  {tags.map((tag, index) => (
                     <span
-                      key={tag}
+                      key={`${tag}-${index}`}
                       className="inline-flex items-center gap-1 rounded-full border border-[#2563eb]/30 bg-[#2563eb]/5 px-3 py-1 text-xs font-semibold text-[#0f172a]"
                     >
                       <span aria-hidden>🏷️</span>
@@ -255,7 +257,7 @@ export default function ListingsFilterPanel({ listings }: ListingsFilterPanelPro
                   {calculatePoints(listing)} πόντοι
                 </span>
               </div>
-            </article>
+            </Link>
           );
         })}
 
