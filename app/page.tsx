@@ -167,8 +167,7 @@ export default async function Home() {
                       </span>
                     </div>
                     <p className="mt-3 text-sm text-slate-600">
-                      Connect with locals in {listing.location} during this gathering and grow the
-                      
+                      Ελάτε μαζί μας για να καθαρίσουμε μία από τις ομορφότερες παραλίες της Αττικής! Μετά τον καθαρισμό, θα ακολουθήσει σύντομη ενημέρωση για τη θαλάσσια ρύπανση και την ανακύκλωση.
                     </p>
                     <div className="mt-4 flex items-center justify-between text-xs font-semibold text-slate-500">
                       <div className="flex items-center gap-2">
@@ -195,11 +194,11 @@ export default async function Home() {
                 );
               })}
             </div>
-            <div className="mt-6 text-center">
-              <Link
-                href="/listings"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#2563eb] via-[#3eb8c7] to-[#07d195] px-9 py-3 text-base font-semibold text-white shadow-lg transition-all hover:scale-[1.02]"
-              >
+            <div className="mt-6 flex items-center justify-center gap-3">
+              <Link href="/listings/new" className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#2563eb] via-[#3eb8c7] to-[#07d195] px-9 py-3 text-base font-semibold text-white shadow-lg transition-all hover:scale-[1.02]">
+                Add event
+              </Link>
+              <Link href="/listings" className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#2563eb] via-[#3eb8c7] to-[#07d195] px-9 py-3 text-base font-semibold text-white shadow-lg transition-all hover:scale-[1.02]">
                 View more
               </Link>
             </div>
