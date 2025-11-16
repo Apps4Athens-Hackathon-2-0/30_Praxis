@@ -7,6 +7,7 @@ import ProfileName from "../components/profile/ProfileName";
 import ProfileBio from "../components/profile/ProfileBio";
 import ProfileSection from "../components/profile/ProfileSection";
 import PointsProgress from "../components/profile/PointsProgress";
+import woman4 from "../local_data/woman4.png";
 
 export default async function ProfilePage() {
   const session = await getServerSession(authOptions);
@@ -20,7 +21,7 @@ export default async function ProfilePage() {
     age: 25,
     location: "Αθήνα",
     name: session.user?.name || session.user?.email || "Χρήστης",
-    avatar: "",
+    avatar: woman4,
     bio: `Γεια! Είμαι ${session.user?.name || "μέλος της κοινότητας"} και με ενδιαφέρει να αφήνω θετικό αποτύπωμα στην κοινότητά μου μέσα από τον εθελοντισμό και τη βοήθεια προς τους άλλους.`,
     occupation: session.user?.job || "Εθελοντής κοινότητας",
     volunteerExperience: "Ενεργό μέλος σε τοπικές δράσεις και εκδηλώσεις",

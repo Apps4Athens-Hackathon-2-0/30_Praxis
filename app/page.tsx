@@ -4,6 +4,11 @@ import Link from "next/link";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import SignOutButton from "./components/SignOutButton";
+import Image from "next/image";
+import man1 from "./local_data/man.png";
+import man2 from "./local_data/man2.png";
+import woman4 from "./local_data/woman4.png";
+import woman2 from "./local_data/woman2.png";
 
 const aiRecommendations = [
   {
@@ -13,6 +18,7 @@ const aiRecommendations = [
     location: "Φάληρο, Αθήνα",
     match: "87% ταύτιση",
     interest: "Συνεργάζεται με τον Δήμο για καθαρισμούς",
+    avatar: man1,
   },
   {
     id: 2,
@@ -21,6 +27,7 @@ const aiRecommendations = [
     location: "Περιστέρι, Αθήνα",
     match: "81% ταύτιση",
     interest: "Συντονίζει δράσεις ένταξης προσφύγων",
+    avatar: woman2,
   },
   {
     id: 3,
@@ -29,6 +36,7 @@ const aiRecommendations = [
     location: "Νέα Σμύρνη, Αθήνα",
     match: "76% ταύτιση",
     interest: "Υποστηρίζει νέους σε τεχνολογικά skills",
+    avatar: man2,
   },
 ];
 
@@ -110,8 +118,13 @@ export default async function Home() {
                     <>
                       <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
                         <div className="flex items-center gap-4">
-                          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#2563eb] to-[#07d195] text-xl font-semibold text-white">
-                            {getInitials(session.user?.name || session.user?.email || "U")}
+                          <div className="relative h-16 w-16 overflow-hidden rounded-full border-2 border-[#2563eb]/40 bg-white">
+                            <Image
+                              src={woman4}
+                              alt={session.user?.name || session.user?.email || "Volunpeer user"}
+                              fill
+                              className="object-cover"
+                            />
                           </div>
                           <div>
                             <h2 className="text-2xl font-semibold text-[#0f172a]">
@@ -209,8 +222,17 @@ export default async function Home() {
                         {rec.match}
                       </p>
                       <div className="mt-2 flex flex-col gap-1">
-                        <p className="text-lg font-semibold">{rec.name}</p>
-                        <p className="text-sm text-slate-600">{rec.role}</p>
+                        <div className="flex items-center gap-3">
+                          {rec.avatar && (
+                            <span className="relative h-10 w-10 overflow-hidden rounded-full border border-[#2563eb]/30 bg-white">
+                              <Image src={rec.avatar} alt={rec.name} fill className="object-cover" />
+                            </span>
+                          )}
+                          <div>
+                            <p className="text-lg font-semibold">{rec.name}</p>
+                            <p className="text-sm text-slate-600">{rec.role}</p>
+                          </div>
+                        </div>
                         <div className="flex items-center gap-2 text-sm text-slate-500">
                           <span aria-hidden>📍</span>
                           <span>{rec.location}</span>
