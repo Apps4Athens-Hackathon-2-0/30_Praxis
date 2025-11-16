@@ -1,5 +1,4 @@
 import { PrismaClient } from "@prisma/client";
-import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
 
@@ -7,13 +6,11 @@ async function main() {
   await prisma.listings.deleteMany();
   await prisma.user.deleteMany();
 
-  const hashedPassword = await bcrypt.hash("password123", 10);
-
   const user = await prisma.user.create({
     data: {
       name: "Demo User",
       email: "demo@athensmeet.com",
-      password: hashedPassword,
+      password: "password123",
       job: "Community Organizer",
       type: "public",
     },
