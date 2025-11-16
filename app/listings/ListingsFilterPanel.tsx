@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 
 type ListingWithUser = {
   id: string;
@@ -52,6 +53,14 @@ const tagList = (tags: string | null) =>
     .split(",")
     .map((tag) => tag.trim())
     .filter(Boolean);
+
+const calculatePoints = (listing: ListingWithUser) => {
+  const organizer = normalizeOrganizerType(listing.user?.type);
+  const tagBonus = tagList(listing.tags).length * 5;
+  const base =
+    organizer === "local authorities" ? 60 : organizer === "organization" ? 55 : 50;
+  return base + tagBonus;
+};
 
 const organizerOptions = [
   { value: "all", label: "Όλα" },
@@ -202,9 +211,10 @@ export default function ListingsFilterPanel({ listings }: ListingsFilterPanelPro
           const organizer = organizerLabel(listing.user?.type);
 
           return (
-            <article
+            <Link
               key={listing.id}
-              className="rounded-[1.25rem] border border-[#2563eb]/15 bg-white/95 p-4 shadow-lg"
+              href={`/listings/${listing.id}`}
+              className="block rounded-[1.25rem] border border-[#2563eb]/15 bg-white/95 p-4 shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl"
             >
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div className="space-y-1">
@@ -229,9 +239,9 @@ export default function ListingsFilterPanel({ listings }: ListingsFilterPanelPro
 
               {tags.length > 0 && (
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {tags.map((tag) => (
+                  {tags.map((tag, index) => (
                     <span
-                      key={tag}
+                      key={`${tag}-${index}`}
                       className="inline-flex items-center gap-1 rounded-full border border-[#2563eb]/30 bg-[#2563eb]/5 px-3 py-1 text-xs font-semibold text-[#0f172a]"
                     >
                       <span aria-hidden>🏷️</span>
@@ -240,7 +250,14 @@ export default function ListingsFilterPanel({ listings }: ListingsFilterPanelPro
                   ))}
                 </div>
               )}
-            </article>
+
+              <div className="mt-4 flex justify-end">
+                <span className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#2563eb] via-[#3eb8c7] to-[#07d195] px-4 py-2 text-xs font-semibold text-white shadow">
+                  <span aria-hidden>⭐</span>
+                  {calculatePoints(listing)} πόντοι
+                </span>
+              </div>
+            </Link>
           );
         })}
 
