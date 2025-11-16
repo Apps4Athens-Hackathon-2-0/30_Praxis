@@ -1,7 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import Navbar from "../components/Navbar";
+import man3 from "../local_data/man3.png";
+import man4 from "../local_data/man4.png";
+import woman3 from "../local_data/woman3.png";
+import woman4 from "../local_data/woman4.png";
 
 type Person = {
   id: string;
@@ -11,6 +16,7 @@ type Person = {
   type: "individual" | "organization" | "local";
   availability: string;
   contact: string;
+  avatar: any;
 };
 
 const people: Person[] = [
@@ -22,6 +28,7 @@ const people: Person[] = [
     type: "organization",
     availability: "Σαββατοκύριακα",
     contact: "elenikara@solidarity.gr",
+    avatar: woman3,
   },
   {
     id: "p2",
@@ -31,6 +38,7 @@ const people: Person[] = [
     type: "local",
     availability: "Καθημερινές απόγευμα",
     contact: "ydimou@nea-smyrni.gov",
+    avatar: man3,
   },
   {
     id: "p3",
@@ -40,6 +48,7 @@ const people: Person[] = [
     type: "individual",
     availability: "Remote, απογεύματα",
     contact: "mariamentor@example.com",
+    avatar: woman4,
   },
   {
     id: "p4",
@@ -49,6 +58,7 @@ const people: Person[] = [
     type: "individual",
     availability: "Πρωινά",
     contact: "antonis.pap@example.com",
+    avatar: man4,
   },
 ];
 
@@ -114,12 +124,17 @@ export default function PeoplePage() {
                 className="rounded-2xl border border-[#2563eb]/20 bg-white/95 p-4 shadow-lg"
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="space-y-1">
-                    <p className="text-[0.65rem] uppercase tracking-[0.35em] text-[#2563eb]">
-                      {typeLabel(person.type)}
-                    </p>
-                    <h3 className="text-xl font-semibold">{person.name}</h3>
-                    <p className="text-sm text-slate-600">{person.focus}</p>
+                  <div className="flex items-start gap-3">
+                    <div className="relative h-12 w-12 overflow-hidden rounded-full border border-[#2563eb]/30 bg-white">
+                      <Image src={person.avatar} alt={person.name} fill className="object-cover" />
+                    </div>
+                    <div className="space-y-1">
+                      <p className="text-[0.65rem] uppercase tracking-[0.35em] text-[#2563eb]">
+                        {typeLabel(person.type)}
+                      </p>
+                      <h3 className="text-xl font-semibold">{person.name}</h3>
+                      <p className="text-sm text-slate-600">{person.focus}</p>
+                    </div>
                   </div>
                   <div className="flex flex-wrap gap-2 text-xs font-semibold text-slate-600">
                     <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1">
