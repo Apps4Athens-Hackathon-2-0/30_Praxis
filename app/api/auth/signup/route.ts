@@ -5,7 +5,7 @@ export async function POST(request: Request) {
   try {
     const { name, email, password, job, type } = await request.json();
 
-    if (!name || !email || !password || !type) {
+    if (!name || !email || !password) {
       return NextResponse.json(
         { error: "Missing required fields" },
         { status: 400 }

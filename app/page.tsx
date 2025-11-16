@@ -33,7 +33,7 @@ const aiRecommendations = [
 
 export default async function Home() {
   const session = await getServerSession(authOptions);
-  const events = await prisma.event.findMany({
+  const listings = await prisma.listings.findMany({
     orderBy: {
       date: "asc",
     },
@@ -136,9 +136,9 @@ export default async function Home() {
               </h3>
             </div>
             <div className="mt-6 space-y-4">
-              {events.slice(0, 3).map((event: { id: string; name: string; location: string; date: Date }) => {
-                const eventDate = new Date(event.date);
-                const diffHours = Math.round((eventDate.getTime() - Date.now()) / 36e5);
+              {listings.slice(0, 3).map((listing: { id: string; name: string; location: string; date: Date }) => {
+                const listingDate = new Date(listing.date);
+                const diffHours = Math.round((listingDate.getTime() - Date.now()) / 36e5);
                 const relativeLabel =
                   diffHours === 0
                     ? "Today"
@@ -151,7 +151,7 @@ export default async function Home() {
                         : `${Math.abs(diffHours)} hour(s) ago`;
                 return (
                   <article
-                    key={event.id}
+                    key={listing.id}
                     className="rounded-[1.1rem] border border-slate-200 bg-slate-100/70 p-5 text-[#0f172a] shadow-sm"
                   >
                     <div className="flex items-start justify-between gap-4">
@@ -159,28 +159,28 @@ export default async function Home() {
                         <p className="text-[0.65rem] uppercase tracking-[0.4em] text-slate-500">
                           Meetup
                         </p>
-                        <h4 className="text-lg font-semibold">{event.name}</h4>
+                        <h4 className="text-lg font-semibold">{listing.name}</h4>
                       </div>
                       <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-600">
                         <span aria-hidden>📍</span>
-                        {event.location}
+                        {listing.location}
                       </span>
                     </div>
                     <p className="mt-3 text-sm text-slate-600">
-                      Connect with locals in {event.location} during this gathering and grow the
+                      Connect with locals in {listing.location} during this gathering and grow the
                       Praxis network together.
                     </p>
                     <div className="mt-4 flex items-center justify-between text-xs font-semibold text-slate-500">
                       <div className="flex items-center gap-2">
                         <span aria-hidden>🕒</span>
                         <span>
-                          {eventDate.toLocaleDateString("en-US", {
+                          {listingDate.toLocaleDateString("en-US", {
                             weekday: "short",
                             month: "short",
                             day: "numeric",
                           })}
                           ,{" "}
-                          {eventDate.toLocaleTimeString("en-US", {
+                          {listingDate.toLocaleTimeString("en-US", {
                             hour: "numeric",
                             minute: "2-digit",
                           })}
@@ -202,10 +202,10 @@ export default async function Home() {
             </div>
           </div>
 
-          {events.length === 0 && (
+          {listings.length === 0 && (
             <div className="py-12 text-center">
               <p className="text-xl text-[#0f172a] dark:text-gray-200">
-                No events found. Run the seed script to add sample events.
+                No listings found. Run the seed script to add sample listings.
               </p>
             </div>
           )}

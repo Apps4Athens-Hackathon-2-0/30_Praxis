@@ -15,28 +15,28 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(uuid()) @db.Uuid
+  id        String     @id @default(uuid()) @db.Uuid
   name      String
-  email     String   @unique
+  email     String     @unique
   password  String
   job       String?
-  type      String   @default("private")
-  createdAt DateTime @default(now())
-  schedules    listings[]
+  type      String     @default("private")
+  createdAt DateTime   @default(now())
+  listings  listings[]
   @@map("users")
 }
 
 model listings {
-  id        String   @id @default(uuid()) @db.Uuid
-  user      User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
-  user_id   String   @db.Uuid
-  name      String
-  location  String
-  description String
-  date      DateTime
-  tags      String?
-  createdAt DateTime @default(now())
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String
+  location    String
+  date        DateTime
+  user_id     String   @db.Uuid
+  description String   @default("")
+  tags        String?
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
 
-  @@map("listings")
   @@index([user_id])
+  @@map("listings")
 }
