@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import Navbar from "../components/Navbar";
 import Link from "next/link";
+import DeleteListingButton from "../components/DeleteListingButton";
 
 type PanelListing = {
   id: string;
@@ -95,12 +96,15 @@ export default async function OrganizationsPage() {
               });
 
               return (
-                <Link
+                <div
                   key={listing.id}
-                  href={`/listings/${listing.id}`}
-                  className="block rounded-[1.25rem] border border-[#2563eb]/15 bg-white/95 p-4 shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl"
+                  className="relative rounded-[1.25rem] border border-[#2563eb]/15 bg-white/95 p-4 shadow-lg"
                 >
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                  <Link
+                    href={`/listings/${listing.id}`}
+                    className="block transition hover:-translate-y-0.5 hover:shadow-xl"
+                  >
+                    <div className="flex flex-col">
                     <div className="space-y-1">
                       <p className="text-[0.65rem] uppercase tracking-[0.3em] text-[#2563eb]">{organizer}</p>
                       <h3 className="text-xl font-semibold text-[#0f172a]">{listing.name}</h3>
@@ -109,17 +113,18 @@ export default async function OrganizationsPage() {
                           "Περιγραφή δεν είναι διαθέσιμη για αυτή την καταχώριση."}
                       </p>
                     </div>
-                    <div className="flex flex-wrap gap-2 text-xs font-semibold text-slate-600">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1">
-                        <span aria-hidden>📍</span>
-                        {listing.location}
-                      </span>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1">
-                        <span aria-hidden>🗓️</span>
-                        {dateLabel}
-                      </span>
+                      <div className="flex flex-wrap gap-2 text-xs font-semibold text-slate-600">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1">
+                          <span aria-hidden>📍</span>
+                          {listing.location}
+                        </span>
+                        <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1">
+                          <span aria-hidden>🗓️</span>
+                          {dateLabel}
+                        </span>
+                      </div>
                     </div>
-                  </div>
+                  </Link>
 
                   {tags.length > 0 && (
                     <div className="mt-3 flex flex-wrap gap-2">
@@ -134,7 +139,8 @@ export default async function OrganizationsPage() {
                       ))}
                     </div>
                   )}
-                </Link>
+                  {/* <DeleteListingButton id={listing.id} /> */}
+                </div>
               );
             })}
           </section>

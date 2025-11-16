@@ -70,7 +70,7 @@ const formatDateTime = (date: Date) =>
     day: "numeric",
   })}, ${date.toLocaleTimeString("el-GR", { hour: "numeric", minute: "2-digit" })}`;
 
-export default async function ListingDetails({ params }: { params: { id: string } }) {
+export default async function ListingDetails({ params }: { params: Promise<{ id: string }> }) {
   const now = Date.now();
   const sampleListings = [
     {
@@ -114,9 +114,11 @@ export default async function ListingDetails({ params }: { params: { id: string 
       }
     | null = null;
 
+  const { id } = await params;
+
   try {
     listing = await prisma.listings.findUnique({
-      where: { id: params.id },
+      where: { id },
       include: { user: true },
     });
   } catch {
@@ -124,7 +126,7 @@ export default async function ListingDetails({ params }: { params: { id: string 
   }
 
   if (!listing) {
-    listing = sampleListings.find((s) => s.id === params.id) || sampleListings[0];
+    listing = sampleListings.find((s) => s.id === id) || sampleListings[0];
   }
 
   const tags = tagList(listing.tags);
@@ -138,7 +140,7 @@ export default async function ListingDetails({ params }: { params: { id: string 
         <main className="mx-auto max-w-4xl space-y-6 text-[#0f172a]">
           <div className="flex items-center justify-between">
             <Link
-              href="/listings"
+              href="/organizations"
               className="inline-flex items-center gap-2 rounded-full border border-[#2563eb]/30 px-4 py-2 text-sm font-semibold text-[#0f172a] hover:bg-[#2563eb]/10 transition-colors"
             >
               ← Πίσω στις ευκαιρίες

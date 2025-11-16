@@ -247,7 +247,7 @@ export default async function Home() {
 
           <div className="rounded-[1.5rem] border border-[#2563eb]/20 bg-white/90 p-6 shadow-lg">
             <div>
-              <p className="text-xs uppercase tracking-[0.4em] text-slate-500">Οι τελευταίες σου δράσεις</p>
+              <p className="text-xs uppercase tracking-[0.4em] text-slate-500">Δράσεις</p>
               <h3 className="text-2xl font-semibold text-[#0f172a]">
                 Οι επόμενες δράσεις σου
               </h3>
@@ -317,7 +317,7 @@ export default async function Home() {
                 Πρόσθεσε εκδήλωση
               </Link>
               <Link href="/organizations" className="text-center inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#2563eb] via-[#3eb8c7] to-[#07d195] px-9 py-3 text-base font-semibold text-white shadow-lg transition-all hover:scale-[1.02]">
-                Δες όλες τις δράσεις
+                Δες τις δράσεις
               </Link>
             </div>
           </div>
