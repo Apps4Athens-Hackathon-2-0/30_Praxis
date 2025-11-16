@@ -202,12 +202,13 @@ export default async function Home() {
                       <p className="text-sm uppercase tracking-[0.4em] text-[#2563eb]">
                         {rec.match}
                       </p>
-                      <div className="mt-2 flex items-center justify-between">
-                        <div>
-                          <p className="text-lg font-semibold">{rec.name}</p>
-                          <p className="text-sm text-slate-600">{rec.role}</p>
+                      <div className="mt-2 flex flex-col gap-1">
+                        <p className="text-lg font-semibold">{rec.name}</p>
+                        <p className="text-sm text-slate-600">{rec.role}</p>
+                        <div className="flex items-center gap-2 text-sm text-slate-500">
+                          <span aria-hidden>📍</span>
+                          <span>{rec.location}</span>
                         </div>
-                        <span className="text-sm text-slate-500">{rec.location}</span>
                       </div>
                       <p className="mt-3 text-sm text-slate-600">{rec.interest}</p>
                     </div>
