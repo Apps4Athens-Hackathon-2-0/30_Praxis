@@ -4,6 +4,7 @@ import { signIn } from "next-auth/react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function SignUp() {
   const router = useRouter();
@@ -58,7 +59,13 @@ export default function SignUp() {
       <div className="mx-auto w-full max-w-md rounded-3xl border-2 border-[#02997c]/60 bg-white/95 px-8 py-12 shadow-2xl backdrop-blur-md">
         <div className="mb-6 flex items-center justify-center gap-3">
           <div className="rounded-full border border-[#02997c]/30 bg-[#e6fff6] p-3 text-2xl shadow">
-            🌿
+            <Image
+              src="/logo3.png"
+              alt="Volunpeer Icon"
+              width={24}                 
+              height={24}                
+              className="h-6 w-6"        
+            />
           </div>
           <p className="text-3xl font-light tracking-[0.45em] uppercase text-[#0f2f4c]">Volunpeer</p>
         </div>
