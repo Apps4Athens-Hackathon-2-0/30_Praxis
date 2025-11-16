@@ -8,26 +8,26 @@ const aiRecommendations = [
   {
     id: 1,
     name: "Pavlos32",
-    role: "Community Garden Lead",
-    location: "Kallithea, Athens",
-    match: "87% overlap",
-    interest: "Animal Enthusiast",
+    role: "Υπεύθυνος Κοινοτικού Κήπου",
+    location: "Καλλιθέα, Αθήνα",
+    match: "87% ταύτιση",
+    interest: "Λάτρης των ζώων",
   },
   {
     id: 2,
     name: "Th3od0ra",
-    role: "Elderly attendance",
-    location: "Peristeri, Athens ",
-    match: "81% overlap",
-    interest: "Tulip and Nature Lover",
+    role: "Βοήθεια Ηλικιωμένων",
+    location: "Περιστέρι, Αθήνα",
+    match: "81% ταύτιση",
+    interest: "Λάτρης της τουλίπας και της Φύσης",
   },
   {
     id: 3,
     name: "SotosPapadop",
-    role: "Tech Event Organizer",
-    location: "Nea Smyrni, Athens",
-    match: "76% overlap",
-    interest: "Sea cleaning advocate",
+    role: "Διοργανωτής Εκδηλώσεων Τεχνολογίας",
+    location: "Νέα Σμύρνη, Αθήνα",
+    match: "76% ταύτιση",
+    interest: "Υποστηρικτής καθαρισμού θαλασσών",
   },
 ];
 
@@ -83,7 +83,7 @@ export default async function Home() {
                     <div className="mt-5 grid grid-cols-2 gap-3 text-center text-xs font-semibold text-slate-600">
                       <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-3">
                         <p className="text-[0.55rem] uppercase tracking-[0.3em] text-slate-400">Focus</p>
-                        <p className="text-base text-[#0f172a]">Community</p>
+                        <p className="text-base text-[#0f172a]">Κοινότητα</p>
                       </div>
                       <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-3">
                         <p className="text-[0.55rem] uppercase tracking-[0.3em] text-slate-400">Points</p>
@@ -97,8 +97,8 @@ export default async function Home() {
               <div className="flex-1 min-w-[15rem] rounded-[1.5rem] border border-[#2563eb]/25 bg-white/95 p-6 text-[#0f172a] shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-xs uppercase tracking-[0.4em] text-[#2563eb]">AI picks</p>
-                    <h3 className="text-2xl font-semibold text-[#0f1f2b]">Similar volunteers</h3>
+                    <p className="text-xs uppercase tracking-[0.4em] text-[#2563eb]">AI επιλογές</p>
+                    <h3 className="text-2xl font-semibold text-[#0f1f2b]">Παρόμοιοι Εθελοντές</h3>
                   </div>
                   <span className="rounded-full bg-white/80 px-3 py-1 text-xs uppercase tracking-wide text-[#0f2a5f]">
                     Smart match
@@ -130,9 +130,9 @@ export default async function Home() {
 
           <div className="rounded-[1.5rem] border border-[#2563eb]/20 bg-white/90 p-6 shadow-lg">
             <div>
-              <p className="text-xs uppercase tracking-[0.4em] text-slate-500">Featured Meetups</p>
+              <p className="text-xs uppercase tracking-[0.4em] text-slate-500">Προτεινόμενες συναντήσεις</p>
               <h3 className="text-2xl font-semibold text-[#0f172a]">
-                Curated gatherings happening next
+                Σχετικές Ευκαιρίες για Εσάς
               </h3>
             </div>
             <div className="mt-6 space-y-4">
@@ -168,7 +168,7 @@ export default async function Home() {
                     </div>
                     <p className="mt-3 text-sm text-slate-600">
                       Connect with locals in {listing.location} during this gathering and grow the
-                      Praxis network together.
+                      
                     </p>
                     <div className="mt-4 flex items-center justify-between text-xs font-semibold text-slate-500">
                       <div className="flex items-center gap-2">
