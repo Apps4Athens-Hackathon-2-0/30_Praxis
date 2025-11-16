@@ -136,7 +136,8 @@ export default async function Home() {
               </h3>
             </div>
             <div className="mt-6 space-y-4">
-              {listings.slice(0, 3).map((listing: { id: string; name: string; location: string; date: Date }) => {
+              {listings.slice(0, 3).map((listing: {
+                id: string; name: string; location: string; date: Date; description: string; }) => {
                 const listingDate = new Date(listing.date);
                 const diffHours = Math.round((listingDate.getTime() - Date.now()) / 36e5);
                 const relativeLabel =
@@ -167,7 +168,7 @@ export default async function Home() {
                       </span>
                     </div>
                     <p className="mt-3 text-sm text-slate-600">
-                      Ελάτε μαζί μας για να καθαρίσουμε μία από τις ομορφότερες παραλίες της Αττικής! Μετά τον καθαρισμό, θα ακολουθήσει σύντομη ενημέρωση για τη θαλάσσια ρύπανση και την ανακύκλωση.
+                      {listing.description}
                     </p>
                     <div className="mt-4 flex items-center justify-between text-xs font-semibold text-slate-500">
                       <div className="flex items-center gap-2">
