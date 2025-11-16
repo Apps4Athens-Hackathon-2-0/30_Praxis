@@ -275,7 +275,7 @@ export default async function Home() {
                     <div className="flex items-start justify-between gap-4">
                       <div>
                         <p className="text-[0.65rem] uppercase tracking-[0.4em] text-slate-500">
-                          Συνάντηση
+                          Εθελοντική ευκαιρία
                         </p>
                         <h4 className="text-lg font-semibold">{listing.name}</h4>
                       </div>
