@@ -96,6 +96,8 @@ export default async function Home() {
     },
   ];
 
+  const activityCount = 12;
+
   return (
     <>
       <div className="min-h-screen bg-gradient-to-br from-[#07d195]/30 via-[#07d195]/25 to-[#07d195]/35 px-4 pb-24 pt-0 lg:pb-32">
@@ -140,6 +142,10 @@ export default async function Home() {
                         <div className="flex items-center gap-2">
                           <span aria-hidden>💬</span>
                           <span>«Κάνω τη διαφορά στην κοινότητά μου.»</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span aria-hidden>⭐</span>
+                          <span>Συμμετείχες σε {activityCount} δράσεις</span>
                         </div>
                       </div>
                       <div className="mt-5 grid grid-cols-2 gap-3 text-center text-xs font-semibold text-slate-600">
