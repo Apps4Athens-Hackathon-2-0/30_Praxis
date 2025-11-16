@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Praxis",
+  title: "Volunpeer",
   description: "Γίνε εθελοντής στην κοινότητά σου, βρες ανθρώπους με τα ίδια ενδιαφέροντα και πρόσφερε πίσω!"
 };
 
@@ -25,11 +25,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="el">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <AuthProvider>
-          {children}
+          <div className="min-h-screen bg-gradient-to-br from-[#07d195]/20 via-[#2563eb]/10 to-[#07d195]/25">
+            <div className="mx-auto max-w-6xl px-4 pt-5 pb-3 text-center">
+              <span className="text-3xl uppercase tracking-[0.8em] font-light text-[#0f172a]">
+                Volunpeer
+              </span>
+            </div>
+            {children}
+          </div>
         </AuthProvider>
       </body>
     </html>

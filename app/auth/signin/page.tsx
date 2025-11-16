@@ -40,7 +40,7 @@ export default function SignIn() {
           <div className="rounded-full border border-[#02997c]/30 bg-[#e6fff6] p-3 text-2xl shadow">
             🌿
           </div>
-          <p className="text-3xl font-light tracking-[0.45em] uppercase text-[#0f2f4c]">Praxis</p>
+          <p className="text-3xl font-light tracking-[0.45em] uppercase text-[#0f2f4c]">Volunpeer</p>
         </div>
         <h1 className="mb-6 text-center text-2xl font-black">Καλώς ήρθες ξανά</h1>
 

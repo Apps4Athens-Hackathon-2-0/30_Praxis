@@ -6,55 +6,80 @@ async function main() {
   await prisma.listings.deleteMany();
   await prisma.user.deleteMany();
 
-  const user = await prisma.user.create({
+  const localAuthority = await prisma.user.create({
     data: {
-      name: "AnastasiaMauridou",
-      email: "anMaurid@gmail.com",
+      name: "Δήμος Αθηναίων",
+      email: "municipality@volunpeer.local",
       password: "password123",
-      job: "Οδηγός απορριματοφόρου",
-      type: "public",
+      job: "Τοπική αρχή",
+      type: "local authorities",
     },
   });
 
-const listings = await prisma.listings.createMany({
-  data: [
-    {
-      user_id: user.id,
-      name: "Καθαρισμός Παραλίας 'Καθαρή Ακτή'",
-      location: "Παραλία Σχινιά",
-      description: "Ελάτε μαζί μας για να καθαρίσουμε μία από τις ομορφότερες παραλίες της Αττικής!",
-      date: new Date("2025-12-01T18:00:00Z"),
+  const organization = await prisma.user.create({
+    data: {
+      name: "Κοινότητα Αλληλεγγύης",
+      email: "ngo@volunpeer.local",
+      password: "password123",
+      job: "ΜΚΟ",
+      type: "organization",
     },
-    {
-      user_id: user.id,
-      name: "Παρέα σε Ηλικιωμένους",
-      location: "Πλάκα, Αθήνα",
-      description: "Αναζητούμε εθελοντές για να περάσουν ένα απόγευμα κάνοντας παρέα και παίζοντας επιτραπέζια με τους ενοίκους του γηροκομείου.",
-      date: new Date("2025-12-05T17:30:00Z"), // Άλλαξα την ώρα σε 5:30 μμ
+  });
+
+  const individual = await prisma.user.create({
+    data: {
+      name: "Maria Mentor",
+      email: "mentor@volunpeer.local",
+      password: "password123",
+      job: "Mentor",
+      type: "individual",
     },
-    {
-      user_id: user.id,
-      name: "Βραδινή Ομάδα Streetwork (Υποστήριξη Αστέγων)",
-      location: "Μοναστηράκι, Αθήνα",
-      description: "Βραδινή εξόρμηση στο κέντρο για διανομή φαγητού, νερού και ειδών πρώτης ανάγκης σε ανθρώπους που το έχουν ανάγκη.",
-      date: new Date("2025-12-10T20:00:00Z"),
-    },
-    {
-      user_id: user.id,
-      name: "Μαγειρεύουμε στην Κοινωνική Κουζίνα",
-      location: "Μοναστηράκι, Αθήνα",
-      description: "Ελάτε να βοηθήσετε στην προετοιμασία και το μαγείρεμα 500 μερίδων φαγητού για το καθημερινό συσσίτιο.",
-      date: new Date("2025-12-15T12:00:00Z"),
-    },
-    {
-      user_id: user.id,
-      name: "Εθελοντικό Workshop Ρομποτικής για Παιδιά",
-      location: "Syntagma Square, Athens",
-      description: "Αναζητούμε εθελοντές με γνώσεις τεχνολογίας για να βοηθήσουν σε ένα διασκεδαστικό workshop ρομποτικής για παιδιά από ιδρύματα.",
-      date: new Date("2025-12-20T11:00:00Z"), // Άλλαξα την ώρα σε 11:00 πμ
-    },
-  ],
-});
+  });
+
+  const listings = await prisma.listings.createMany({
+    data: [
+      {
+        user_id: localAuthority.id,
+        name: "Καθαρισμός παραλίας Φλοίσβου",
+        location: "Π. Φάληρο, Αθήνα",
+        description: "Συνεργασία με τον δήμο για καθαρισμό ακτής και ενημέρωση πολιτών για την ανακύκλωση.",
+        tags: "περιβάλλον, καθαριότητα",
+        date: new Date("2025-12-01T09:00:00Z"),
+      },
+      {
+        user_id: organization.id,
+        name: "Διανομή τροφίμων σε ευάλωτες οικογένειες",
+        location: "Κολωνός, Αθήνα",
+        description: "ΜΚΟ ζητά εθελοντές για συσκευασία και διανομή τροφίμων σε οικογένειες που το έχουν ανάγκη.",
+        tags: "κοινωνική μέριμνα, τροφή, logistics",
+        date: new Date("2025-12-05T14:00:00Z"),
+      },
+      {
+        user_id: individual.id,
+        name: "Mentoring νέων σε JavaScript",
+        location: "Online",
+        description: "Ιδιώτης μέντορας οργανώνει online συναντήσεις για ενδυνάμωση νέων σε προγραμματισμό και καριέρα.",
+        tags: "εκπαίδευση, τεχνολογία, mentoring",
+        date: new Date("2025-12-10T17:00:00Z"),
+      },
+      {
+        user_id: organization.id,
+        name: "Συλλογή ρούχων για χειμώνα",
+        location: "Αμπελόκηποι, Αθήνα",
+        description: "Εθελοντική δράση συλλογής και διαλογής ρούχων για δομές φιλοξενίας.",
+        tags: "ρούχα, κοινωνική αλληλεγγύη",
+        date: new Date("2025-12-15T11:00:00Z"),
+      },
+      {
+        user_id: localAuthority.id,
+        name: "Δενδροφύτευση στον Λόφο Στρέφη",
+        location: "Εξάρχεια, Αθήνα",
+        description: "Τοπική αρχή και κάτοικοι φυτεύουν νέα δέντρα και φροντίζουν τον λόφο.",
+        tags: "περιβάλλον, δενδροφύτευση",
+        date: new Date("2025-12-20T10:00:00Z"),
+      },
+    ],
+  });
 
   console.log(`Created 1 user and ${listings.count} listings`);
 }
@@ -67,4 +92,3 @@ main()
   .finally(async () => {
     await prisma.$disconnect();
   });
-
