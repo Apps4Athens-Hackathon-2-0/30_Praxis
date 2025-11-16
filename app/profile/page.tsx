@@ -16,14 +16,14 @@ export default async function ProfilePage() {
   }
 
   const profileData = {
-    gender: "User",
+    gender: "Χρήστης",
     age: 25,
-    location: "Athens",
-    name: session.user?.name || session.user?.email || "User",
+    location: "Αθήνα",
+    name: session.user?.name || session.user?.email || "Χρήστης",
     avatar: "",
-    bio: `Hello! I'm ${session.user?.name || "a community member"} and I'm passionate about making a positive impact in my community through volunteering and helping others.`,
-    occupation: session.user?.job || "Community volunteer",
-    volunteerExperience: "Active participant in local community events",
+    bio: `Γεια! Είμαι ${session.user?.name || "μέλος της κοινότητας"} και με ενδιαφέρει να αφήνω θετικό αποτύπωμα στην κοινότητά μου μέσα από τον εθελοντισμό και τη βοήθεια προς τους άλλους.`,
+    occupation: session.user?.job || "Εθελοντής κοινότητας",
+    volunteerExperience: "Ενεργό μέλος σε τοπικές δράσεις και εκδηλώσεις",
     points: {
       current: 850,
       nextLevel: 1000,
@@ -64,12 +64,12 @@ export default async function ProfilePage() {
           
           <div className="px-6 pb-8">
             <ProfileSection 
-              title="Occupation :"
+              title="Επάγγελμα :"
               content={profileData.occupation}
             />
             
             <ProfileSection 
-              title="Volunteer experience :"
+              title="Εμπειρία εθελοντισμού :"
               content={profileData.volunteerExperience}
             />
           </div>
@@ -78,4 +78,3 @@ export default async function ProfilePage() {
     </div>
   );
 }
-

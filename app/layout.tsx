@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Praxis",
-  description: "Volunteer in your community, find other like minded people and give back!"
+  description: "Γίνε εθελοντής στην κοινότητά σου, βρες ανθρώπους με τα ίδια ενδιαφέροντα και πρόσφερε πίσω!"
 };
 
 export default function RootLayout({
@@ -24,7 +24,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="el">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >

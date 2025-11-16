@@ -15,7 +15,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2">
           {status === "loading" ? (
-            <div className="text-gray-500">Loading...</div>
+            <div className="text-gray-500">Φόρτωση...</div>
           ) : session ? (
             <>
               <Link href="/profile" className="text-gray-900 hover:text-gray-600 transition-colors">
@@ -38,13 +38,13 @@ export default function Navbar() {
                 href="/auth/signin"
                 className="rounded-full px-6 py-2 font-semibold text-[#2563eb] bg-white border-1 border-[#2563eb] hover:bg-[#2563eb]/5 transition-all"
               >
-                Sign In
+                Σύνδεση
               </Link>
               <Link
                 href="/auth/signup"
                 className="rounded-full px-6 py-2 font-semibold text-[#07d195] bg-white border-1 border-[#07d195] hover:bg-[#07d195]/5 transition-all"
               >
-                Sign Up
+                Εγγραφή
               </Link>
             </>
           )}
