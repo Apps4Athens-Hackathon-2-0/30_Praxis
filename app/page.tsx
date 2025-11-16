@@ -7,27 +7,27 @@ import { authOptions } from "@/lib/auth";
 const aiRecommendations = [
   {
     id: 1,
-    name: "Nikos Papadopoulos",
+    name: "Pavlos32",
     role: "Community Garden Lead",
-    location: "Exarchia, Athens",
+    location: "Kallithea, Athens",
     match: "87% overlap",
-    interest: "Urban Farming Circles",
+    interest: "Animal Enthusiast",
   },
   {
     id: 2,
-    name: "Ioanna Vlachou",
-    role: "STEM Workshop Host",
-    location: "Kallithea, Athens",
+    name: "Th3od0ra",
+    role: "Elderly attendance",
+    location: "Peristeri, Athens ",
     match: "81% overlap",
-    interest: "Youth Tech Mentorship",
+    interest: "Tulip and Nature Lover",
   },
   {
     id: 3,
-    name: "Kostas Marinakis",
-    role: "Marathon Organiser",
+    name: "SotosPapadop",
+    role: "Tech Event Organizer",
     location: "Nea Smyrni, Athens",
     match: "76% overlap",
-    interest: "Charity Run Logistics",
+    interest: "Sea cleaning advocate",
   },
 ];
 
