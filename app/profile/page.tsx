@@ -24,6 +24,7 @@ export default async function ProfilePage() {
     bio: `Γεια! Είμαι ${session.user?.name || "μέλος της κοινότητας"} και με ενδιαφέρει να αφήνω θετικό αποτύπωμα στην κοινότητά μου μέσα από τον εθελοντισμό και τη βοήθεια προς τους άλλους.`,
     occupation: session.user?.job || "Εθελοντής κοινότητας",
     volunteerExperience: "Ενεργό μέλος σε τοπικές δράσεις και εκδηλώσεις",
+    activities: 12,
     points: {
       current: 850,
       nextLevel: 1000,
@@ -55,6 +56,10 @@ export default async function ProfilePage() {
           </div>
           
           <ProfileBio bio={profileData.bio} />
+
+          <div className="text-center text-sm font-semibold text-[#0f172a] mb-4">
+            Συμμετοχές σε δράσεις: {profileData.activities}
+          </div>
           
           <PointsProgress 
             currentPoints={profileData.points.current}
