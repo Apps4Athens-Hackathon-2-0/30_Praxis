@@ -194,10 +194,13 @@ export default async function Home() {
                 );
               })}
             </div>
-            <div className="mt-6 text-center">
-              <button className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#2563eb] via-[#3eb8c7] to-[#07d195] px-9 py-3 text-base font-semibold text-white shadow-lg transition-all hover:scale-[1.02]">
+            <div className="mt-6 flex items-center justify-center gap-3">
+              <Link href="/listings/new" className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#2563eb] via-[#3eb8c7] to-[#07d195] px-9 py-3 text-base font-semibold text-white shadow-lg transition-all hover:scale-[1.02]">
+                Add event
+              </Link>
+              <Link href="#" className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#2563eb] via-[#3eb8c7] to-[#07d195] px-9 py-3 text-base font-semibold text-white shadow-lg transition-all hover:scale-[1.02]">
                 View more
-              </button>
+              </Link>
             </div>
           </div>
 

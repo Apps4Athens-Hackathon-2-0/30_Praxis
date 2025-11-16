@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getToken } from "next-auth/jwt";
-import { now } from "next-auth/client/_utils";
+ 
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -40,34 +39,30 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const date = new Date(now());
+  const date = new Date();
   try {
-    const { name, description, location, user_id } = await request.json();
+    const { name, description, location, tags, date: clientDate } = await request.json();
 
-    if (!name || !description || !location || !user_id) {
+    if (!name || !description || !location) {
       return NextResponse.json(
         { error: "Missing required fields" },
         { status: 400 }
       );
     }
 
-    const user = await prisma.user.findUnique({
-      where: { id: user_id },
+    const dummy = await prisma.user.upsert({
+      where: { email: "guest@athensmeet.local" },
+      create: { name: "Guest", email: "guest@athensmeet.local", password: "placeholder", type: "public" },
+      update: {},
     });
-
-    if (!user) {
-      return NextResponse.json(
-        { error: "User does not exist" },
-        { status: 400 }
-      );
-    }
     const listings = await prisma.listings.create({
       data: {
         name,
-        date,
-        user_id: user_id,
+        date: clientDate ? new Date(clientDate) : date,
+        user_id: dummy.id,
         description,
         location,
+        tags: tags || undefined,
       },
     });
 
