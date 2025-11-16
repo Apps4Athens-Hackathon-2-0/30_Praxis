@@ -1,7 +1,7 @@
-import Image from "next/image";
+import Image, { StaticImageData } from "next/image";
 
 interface ProfileAvatarProps {
-  src?: string;
+  src?: string | StaticImageData;
   name: string;
 }
 
@@ -20,4 +20,3 @@ export default function ProfileAvatar({ src, name }: ProfileAvatarProps) {
     </div>
   );
 }
-
