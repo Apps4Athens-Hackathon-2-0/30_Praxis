@@ -91,7 +91,7 @@ export default function ListingsFilterPanel({ listings }: ListingsFilterPanelPro
         <div className="flex flex-col gap-2 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-[0.65rem] uppercase tracking-[0.35em] text-[#2563eb]">Ανακάλυψε</p>
-            <h2 className="text-2xl font-semibold text-[#0f172a]">Όλες οι συναντήσεις & ευκαιρίες</h2>
+            <h2 className="text-2xl font-semibold text-[#0f172a]">Όλες οι εθελοντικές ευκαιρίες</h2>
             <p className="text-sm text-slate-600">
               Χρησιμοποίησε τα φίλτρα για να βρεις γρήγορα δράσεις που σου ταιριάζουν.
             </p>
@@ -229,9 +229,9 @@ export default function ListingsFilterPanel({ listings }: ListingsFilterPanelPro
 
               {tags.length > 0 && (
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {tags.map((tag, index) => (
+                  {tags.map((tag) => (
                     <span
-                      key={`${tag}-${index}`}
+                      key={tag}
                       className="inline-flex items-center gap-1 rounded-full border border-[#2563eb]/30 bg-[#2563eb]/5 px-3 py-1 text-xs font-semibold text-[#0f172a]"
                     >
                       <span aria-hidden>🏷️</span>

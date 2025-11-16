@@ -51,7 +51,7 @@ export default function NewListingPage() {
       <div className="mx-auto w-full max-w-md rounded-3xl border-2 border-[#02997c]/60 bg-white/95 px-8 py-12 shadow-2xl backdrop-blur-md">
         <div className="mb-6 flex items-center justify-center gap-3">
           <div className="rounded-full border border-[#02997c]/30 bg-[#e6fff6] p-3 text-2xl shadow">🌿</div>
-          <p className="text-3xl font-light tracking-[0.45em] uppercase text-[#0f2f4c]">Praxis</p>
+          <p className="text-3xl font-light tracking-[0.45em] uppercase text-[#0f2f4c]">Volunpeer</p>
         </div>
         <h1 className="mb-6 text-center text-2xl font-black">Δημιουργία Εκδήλωσης</h1>
         <form onSubmit={handleSubmit} className="space-y-6">

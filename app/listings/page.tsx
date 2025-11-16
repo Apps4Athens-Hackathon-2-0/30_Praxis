@@ -16,13 +16,79 @@ export default async function ListingsPage() {
     orderBy: { date: "asc" },
   });
 
-  const serializableListings: SerializableListing[] = listings.map((listing) => ({
+  const now = Date.now();
+  const sampleListings: SerializableListing[] = [
+    {
+      id: "sample-local",
+      name: "Καθαρισμός παραλίας Φλοίσβου",
+      location: "Π. Φάληρο",
+      description: "Δράση με τον δήμο για καθαρισμό και ενημέρωση πολιτών.",
+      tags: "περιβάλλον, καθαριότητα",
+      date: new Date(now + 3 * 24 * 60 * 60 * 1000).toISOString(),
+      createdAt: new Date(now).toISOString(),
+      user_id: "sample-user-local",
+      user: {
+        id: "sample-user-local",
+        name: "Δήμος Παλαιού Φαλήρου",
+        email: "local@volunpeer.local",
+        password: "placeholder",
+        job: "Δήμος",
+        type: "local authorities",
+        createdAt: new Date(now).toISOString(),
+      },
+    },
+    {
+      id: "sample-org",
+      name: "Διανομή τροφίμων με ΜΚΟ",
+      location: "Κολωνός",
+      description: "ΜΚΟ αναζητά εθελοντές για διανομή τροφίμων σε ευάλωτα νοικοκυριά.",
+      tags: "τροφή, κοινωνική μέριμνα",
+      date: new Date(now + 5 * 24 * 60 * 60 * 1000).toISOString(),
+      createdAt: new Date(now).toISOString(),
+      user_id: "sample-user-org",
+      user: {
+        id: "sample-user-org",
+        name: "Κοινότητα Αλληλεγγύης",
+        email: "org@volunpeer.local",
+        password: "placeholder",
+        job: "ΜΚΟ",
+        type: "organization",
+        createdAt: new Date(now).toISOString(),
+      },
+    },
+    {
+      id: "sample-individual",
+      name: "Mentoring νέων σε JavaScript",
+      location: "online",
+      description: "Ιδιώτης μέντορας οργανώνει online συναντήσεις για προγραμματισμό.",
+      tags: "εκπαίδευση, τεχνολογία",
+      date: new Date(now + 7 * 24 * 60 * 60 * 1000).toISOString(),
+      createdAt: new Date(now).toISOString(),
+      user_id: "sample-user-individual",
+      user: {
+        id: "sample-user-individual",
+        name: "Maria Mentor",
+        email: "individual@volunpeer.local",
+        password: "placeholder",
+        job: "Mentor",
+        type: "individual",
+        createdAt: new Date(now).toISOString(),
+      },
+    },
+  ];
+
+  const sourceListings = listings.length > 0 ? listings : sampleListings;
+
+  const serializableListings: SerializableListing[] = sourceListings.map((listing: any) => ({
     ...listing,
-    date: listing.date.toISOString(),
-    createdAt: listing.createdAt.toISOString(),
+    date: (listing.date instanceof Date ? listing.date : new Date(listing.date)).toISOString(),
+    createdAt: (listing.createdAt instanceof Date ? listing.createdAt : new Date(listing.createdAt)).toISOString(),
     user: {
       ...listing.user,
-      createdAt: listing.user.createdAt.toISOString(),
+      createdAt:
+        listing.user.createdAt instanceof Date
+          ? listing.user.createdAt.toISOString()
+          : new Date(listing.user.createdAt).toISOString(),
     },
   }));
 
@@ -32,9 +98,9 @@ export default async function ListingsPage() {
         <main className="mx-auto max-w-5xl space-y-6">
           <header className="space-y-2">
             <p className="text-xs uppercase tracking-[0.35em] text-[#2563eb]">Αναζήτηση</p>
-            <h1 className="text-3xl font-semibold text-[#0f172a]">Εξερεύνησε όλες τις ευκαιρίες</h1>
+            <h1 className="text-3xl font-semibold text-[#0f172a]">Εξερεύνησε εθελοντικές ευκαιρίες</h1>
             <p className="text-sm text-slate-600">
-              Δες ό,τι συμβαίνει στην κοινότητα και προσαρμόσου στις ανάγκες σου με τα φίλτρα.
+              Βρες δράσεις από ιδιώτες, τοπικές αρχές ή οργανισμούς και προσαρμόσου στις ανάγκες σου με τα φίλτρα.
             </p>
           </header>
 
