@@ -17,7 +17,7 @@ export default async function ProfilePage() {
   }
 
   const profileData = {
-    gender: "Χρήστης",
+    gender: "Πίσω",
     age: 25,
     location: "Αθήνα",
     name: session.user?.name || session.user?.email || "Χρήστης",
