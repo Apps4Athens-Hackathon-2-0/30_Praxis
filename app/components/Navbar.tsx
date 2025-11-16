@@ -1,11 +1,17 @@
 import Link from "next/link";
-
+import Image from "next/image";
 export default function Navbar() {
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-40 w-full border-t border-gray-200 bg-white shadow-lg">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2">
-          <span className="text-2xl font-bold text-gray-900">🌿</span>
+          <Image
+            src="/logo3.png"      
+            alt="Volunpeer Logo" 
+            width={120}          
+            height={32}          
+            className="h-8 w-auto" 
+          />
         </Link>
 
         <div className="flex items-center gap-2">

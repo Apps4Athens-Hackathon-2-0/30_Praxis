@@ -4,6 +4,7 @@ import { signIn } from "next-auth/react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function SignIn() {
   const router = useRouter();
@@ -37,8 +38,14 @@ export default function SignIn() {
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#2563eb]/15 via-[#07d195]/35 to-[#2563eb]/10 p-4 text-[#1f1f1f]">
       <div className="mx-auto w-full max-w-md rounded-3xl border-2 border-[#02997c]/60 bg-white/95 px-8 py-12 shadow-2xl backdrop-blur-md">
         <div className="mb-6 flex items-center justify-center gap-3">
-          <div className="rounded-full border border-[#02997c]/30 bg-[#e6fff6] p-3 text-2xl shadow">
-            🌿
+          <div className="rounded-full border border-[#02997c]/30 bg-[#e6fff6] p-3 shadow"> {}
+            <Image
+              src="/logo3.png"       
+              alt="Volunpeer Leaf Icon"  
+              width={24}                
+              height={24}               
+              className="h-6 w-6"       
+            />
           </div>
           <p className="text-3xl font-light tracking-[0.45em] uppercase text-[#0f2f4c]">Volunpeer</p>
         </div>
@@ -47,7 +54,7 @@ export default function SignIn() {
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
             <label htmlFor="email" className="mb-1 block text-sm font-semibold lowercase">
-              ηλ. ταχυδρομείο
+              Ηλεκτρονικό Ταχυδρομείο
             </label>
             <input
               id="email"
