@@ -26,7 +26,7 @@ export default function SignIn() {
     setLoading(false);
 
     if (result?.error) {
-      setError("Invalid email or password");
+      setError("Μη έγκυρο email ή κωδικός");
     } else {
       router.push("/");
       router.refresh();
@@ -42,12 +42,12 @@ export default function SignIn() {
           </div>
           <p className="text-3xl font-light tracking-[0.45em] uppercase text-[#0f2f4c]">Praxis</p>
         </div>
-        <h1 className="mb-6 text-center text-2xl font-black">Welcome Back</h1>
+        <h1 className="mb-6 text-center text-2xl font-black">Καλώς ήρθες ξανά</h1>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
             <label htmlFor="email" className="mb-1 block text-sm font-semibold lowercase">
-              e-mail
+              ηλ. ταχυδρομείο
             </label>
             <input
               id="email"
@@ -56,13 +56,13 @@ export default function SignIn() {
               onChange={(e) => setEmail(e.target.value)}
               required
               className="w-full rounded-2xl bg-[#d9d9d9] px-4 py-3 text-lg font-semibold text-[#1f1f1f]"
-              placeholder="your@example.com"
+              placeholder="το email σου"
             />
           </div>
 
           <div>
             <label htmlFor="password" className="mb-1 block text-sm font-semibold lowercase">
-              password
+              κωδικός
             </label>
             <input
               id="password"
@@ -71,7 +71,7 @@ export default function SignIn() {
               onChange={(e) => setPassword(e.target.value)}
               required
               className="w-full rounded-2xl bg-[#d9d9d9] px-4 py-3 text-lg font-semibold text-[#1f1f1f]"
-              placeholder="Enter your password"
+              placeholder="Πληκτρολόγησε τον κωδικό"
             />
           </div>
 
@@ -81,33 +81,33 @@ export default function SignIn() {
             </div>
           )}
 
-          <div className="text-right text-sm font-semibold text-[#4c1d95]">Forgot password?</div>
+          <div className="text-right text-sm font-semibold text-[#4c1d95]">Ξέχασες τον κωδικό;</div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-2xl bg-[#b4d8cf] py-3 text-lg font-semibold text-[#1f1f1f] hover:bg-[#a9d0c7]"
+            className="w-full rounded-2xl bg-[#b4d8cf] py-3 text-center text-lg font-semibold text-[#1f1f1f] hover:bg-[#a9d0c7]"
           >
-            {loading ? "Signing in..." : "Sign in"}
+            {loading ? "Σύνδεση..." : "Σύνδεση"}
           </button>
         </form>
 
         <div className="mt-6 text-center text-sm font-semibold text-[#4c1d95]">
-          Or continue with
+          Ή συνέχισε με
         </div>
         <div className="mt-4 flex gap-4">
-          <button className="flex-1 rounded-2xl bg-white py-3 text-lg font-semibold shadow">
+          <button className="flex-1 rounded-2xl bg-white py-3 text-center text-lg font-semibold shadow">
             G
           </button>
-          <button className="flex-1 rounded-2xl bg-white py-3 text-lg font-semibold shadow">
+          <button className="flex-1 rounded-2xl bg-white py-3 text-center text-lg font-semibold shadow">
             f
           </button>
         </div>
 
         <div className="mt-6 text-center text-sm font-semibold">
-          Don&apos;t have an account?{" "}
+          Δεν έχεις λογαριασμό;{" "}
           <Link href="/auth/signup" className="text-[#1f1f1f] underline">
-            Sign up
+            Εγγραφή
           </Link>
         </div>
       </div>

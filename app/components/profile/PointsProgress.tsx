@@ -16,8 +16,8 @@ export default function PointsProgress({ currentPoints, nextLevelPoints, current
             <span className="text-white text-sm font-bold">{currentLevel}</span>
           </div>
           <div>
-            <h3 className="text-sm font-bold text-gray-900">Points</h3>
-            <p className="text-xs text-gray-500">{pointsToNext} to Level {currentLevel + 1}</p>
+            <h3 className="text-sm font-bold text-gray-900">Πόντοι</h3>
+            <p className="text-xs text-gray-500">{pointsToNext} για το Επίπεδο {currentLevel + 1}</p>
           </div>
         </div>
         <div className="text-right">

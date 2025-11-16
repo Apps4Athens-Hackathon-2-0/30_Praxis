@@ -28,7 +28,7 @@ export default function SignUp() {
       const data = await response.json();
 
       if (!response.ok) {
-        setError(data.error || "Something went wrong");
+        setError(data.error || "Κάτι πήγε στραβά");
         setLoading(false);
         return;
       }
@@ -42,13 +42,13 @@ export default function SignUp() {
       setLoading(false);
 
       if (result?.error) {
-        setError("Account created but sign in failed");
+        setError("Ο λογαριασμός δημιουργήθηκε αλλά η σύνδεση απέτυχε");
       } else {
         router.push("/");
         router.refresh();
       }
     } catch {
-      setError("Something went wrong");
+      setError("Κάτι πήγε στραβά");
       setLoading(false);
     }
   };
@@ -62,12 +62,12 @@ export default function SignUp() {
           </div>
           <p className="text-3xl font-light tracking-[0.45em] uppercase text-[#0f2f4c]">Praxis</p>
         </div>
-        <h1 className="mb-6 text-center text-2xl font-black">Create Account</h1>
+        <h1 className="mb-6 text-center text-2xl font-black">Δημιούργησε λογαριασμό</h1>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
             <label htmlFor="name" className="mb-1 block text-sm font-semibold lowercase">
-              name
+              όνομα
             </label>
             <input
               id="name"
@@ -76,13 +76,13 @@ export default function SignUp() {
               onChange={(e) => setName(e.target.value)}
               required
               className="w-full rounded-2xl bg-[#d9d9d9] px-4 py-3 text-lg font-semibold text-[#1f1f1f]"
-              placeholder="Your name"
+              placeholder="Το όνομά σου"
             />
           </div>
 
           <div>
             <label htmlFor="email" className="mb-1 block text-sm font-semibold lowercase">
-              e-mail
+              ηλ. ταχυδρομείο
             </label>
             <input
               id="email"
@@ -91,13 +91,13 @@ export default function SignUp() {
               onChange={(e) => setEmail(e.target.value)}
               required
               className="w-full rounded-2xl bg-[#d9d9d9] px-4 py-3 text-lg font-semibold text-[#1f1f1f]"
-              placeholder="your@example.com"
+              placeholder="το email σου"
             />
           </div>
 
           <div>
             <label htmlFor="password" className="mb-1 block text-sm font-semibold lowercase">
-              password
+              κωδικός
             </label>
             <input
               id="password"
@@ -107,7 +107,7 @@ export default function SignUp() {
               required
               minLength={6}
               className="w-full rounded-2xl bg-[#d9d9d9] px-4 py-3 text-lg font-semibold text-[#1f1f1f]"
-              placeholder="Create a password"
+              placeholder="Δημιούργησε έναν κωδικό"
             />
           </div>
 
@@ -120,28 +120,28 @@ export default function SignUp() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-2xl bg-[#b4d8cf] py-3 text-lg font-semibold text-[#1f1f1f] hover:bg-[#a9d0c7]"
+            className="w-full rounded-2xl bg-[#b4d8cf] py-3 text-center text-lg font-semibold text-[#1f1f1f] hover:bg-[#a9d0c7]"
           >
-            {loading ? "Creating account..." : "Sign Up"}
+            {loading ? "Δημιουργία λογαριασμού..." : "Εγγραφή"}
           </button>
         </form>
 
         <div className="mt-6 text-center text-sm font-semibold text-[#4c1d95]">
-          Or continue with
+          Ή συνέχισε με
         </div>
         <div className="mt-4 flex gap-4">
-          <button className="flex-1 rounded-2xl bg-white py-3 text-lg font-semibold shadow">
+          <button className="flex-1 rounded-2xl bg-white py-3 text-center text-lg font-semibold shadow">
             G
           </button>
-          <button className="flex-1 rounded-2xl bg-white py-3 text-lg font-semibold shadow">
+          <button className="flex-1 rounded-2xl bg-white py-3 text-center text-lg font-semibold shadow">
             f
           </button>
         </div>
 
         <div className="mt-6 text-center text-sm font-semibold">
-          Already have an account?{" "}
+          Έχεις ήδη λογαριασμό;{" "}
           <Link href="/auth/signin" className="text-[#1f1f1f] underline">
-            Sign in
+            Σύνδεση
           </Link>
         </div>
       </div>
