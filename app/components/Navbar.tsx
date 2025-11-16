@@ -21,23 +21,23 @@ export default function Navbar() {
           >
             Home
           </Link>
-          <Link
+          {/* <Link
             href="/listings"
             className="rounded-full px-4 py-2 text-sm font-semibold text-[#0f172a] hover:bg-[#2563eb]/10 transition-colors"
           >
             Volunteer
-          </Link>
+          </Link> */}
           <Link
             href="/people"
             className="rounded-full px-4 py-2 text-sm font-semibold text-[#0f172a] hover:bg-[#2563eb]/10 transition-colors"
           >
-            People
+            Εθελοντές
           </Link>
           <Link
             href="/organizations"
-            className="rounded-full px-4 py-2 text-sm font-semibold text-[#0f172a] hover:bg-[#2563eb]/10 transition-colors"
+            className="whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-[#0f172a] hover:bg-[#2563eb]/10 transition-colors"
           >
-            Organizations
+            Οι δράσεις μου
           </Link>
         </div>
       </div>

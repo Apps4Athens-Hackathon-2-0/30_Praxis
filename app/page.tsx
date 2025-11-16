@@ -130,7 +130,6 @@ export default async function Home() {
                             <h2 className="text-2xl font-semibold text-[#0f172a]">
                               {session.user?.name || session.user?.email}
                             </h2>
-                            <p className="text-sm text-slate-500">Μέλος κοινότητας</p>
                           </div>
                         </div>
                         <div className="flex items-center gap-2">
@@ -148,17 +147,17 @@ export default async function Home() {
                           <span aria-hidden>🌍</span>
                           <span>Αθήνα, Ελλάδα</span>
                         </div>
-                        <div className="flex items-center gap-2">
+                        {/* <div className="flex items-center gap-2">
                           <span aria-hidden>🎯</span>
                           <span>Ενεργός εθελοντής</span>
-                        </div>
+                        </div> */}
                         <div className="flex items-center gap-2">
                           <span aria-hidden>💬</span>
                           <span>«Κάνω τη διαφορά στην κοινότητά μου.»</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <span aria-hidden>⭐</span>
-                          <span>Συμμετείχες σε {activityCount} δράσεις</span>
+                          <span>Έχεις οργανώσει {activityCount} δράσεις</span>
                         </div>
                       </div>
                       <div className="mt-5 grid grid-cols-2 gap-3 text-center text-xs font-semibold text-slate-600">
@@ -209,7 +208,7 @@ export default async function Home() {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-xs uppercase tracking-[0.4em] text-[#2563eb]">AI επιλογές</p>
-                    <h3 className="text-2xl font-semibold text-[#0f1f2b]">Παρόμοιοι Εθελοντές</h3>
+                    <h3 className="text-2xl font-semibold text-[#0f1f2b]">Εθελοντές που σε ενδιαφέρουν</h3>
                   </div>
                 </div>
                 <div className="mt-5 space-y-4">
@@ -248,9 +247,9 @@ export default async function Home() {
 
           <div className="rounded-[1.5rem] border border-[#2563eb]/20 bg-white/90 p-6 shadow-lg">
             <div>
-              <p className="text-xs uppercase tracking-[0.4em] text-slate-500">Προτεινόμενες εθελοντικές ευκαιρίες</p>
+              <p className="text-xs uppercase tracking-[0.4em] text-slate-500">Οι τελευταίες σου δράσεις</p>
               <h3 className="text-2xl font-semibold text-[#0f172a]">
-                Σχετικές Ευκαιρίες για Εσάς
+                Οι επόμενες δράσεις σου
               </h3>
             </div>
             <div className="mt-6 space-y-4">
@@ -314,11 +313,11 @@ export default async function Home() {
               })}
             </div>
             <div className="mt-6 flex items-center justify-center gap-3">
-              <Link href="/listings/new" className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#2563eb] via-[#3eb8c7] to-[#07d195] px-9 py-3 text-base font-semibold text-white shadow-lg transition-all hover:scale-[1.02]">
+              <Link href="/listings/new" className="text-center inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#2563eb] via-[#3eb8c7] to-[#07d195] px-9 py-3 text-base font-semibold text-white shadow-lg transition-all hover:scale-[1.02]">
                 Πρόσθεσε εκδήλωση
               </Link>
-              <Link href="/listings" className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#2563eb] via-[#3eb8c7] to-[#07d195] px-9 py-3 text-base font-semibold text-white shadow-lg transition-all hover:scale-[1.02]">
-                Δείτε περισσότερα
+              <Link href="/organizations" className="text-center inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#2563eb] via-[#3eb8c7] to-[#07d195] px-9 py-3 text-base font-semibold text-white shadow-lg transition-all hover:scale-[1.02]">
+                Δες όλες τις δράσεις
               </Link>
             </div>
           </div>
