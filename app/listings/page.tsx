@@ -31,10 +31,10 @@ export default async function ListingsPage() {
       <div className="min-h-screen bg-gradient-to-br from-[#07d195]/25 via-[#2563eb]/10 to-[#07d195]/30 px-4 pb-24 pt-4 lg:pt-8">
         <main className="mx-auto max-w-5xl space-y-6">
           <header className="space-y-2">
-            <p className="text-xs uppercase tracking-[0.35em] text-[#2563eb]">Browse</p>
-            <h1 className="text-3xl font-semibold text-[#0f172a]">Explore all opportunities</h1>
+            <p className="text-xs uppercase tracking-[0.35em] text-[#2563eb]">Αναζήτηση</p>
+            <h1 className="text-3xl font-semibold text-[#0f172a]">Εξερεύνησε όλες τις ευκαιρίες</h1>
             <p className="text-sm text-slate-600">
-              See everything happening across the community and tailor it to your needs with filters.
+              Δες ό,τι συμβαίνει στην κοινότητα και προσαρμόσου στις ανάγκες σου με τα φίλτρα.
             </p>
           </header>
 

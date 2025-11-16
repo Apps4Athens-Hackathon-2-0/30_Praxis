@@ -33,14 +33,14 @@ const normalizeOrganizerType = (type?: string) => {
 
 const organizerLabel = (type?: string) => {
   const normalized = normalizeOrganizerType(type);
-  if (normalized === "organization") return "Organization";
-  if (normalized === "local authorities") return "Local authorities";
-  return "Individual";
+  if (normalized === "organization") return "Οργανισμός";
+  if (normalized === "local authorities") return "Τοπικές αρχές";
+  return "Ιδιώτης";
 };
 
 const formatDate = (isoDate: string) => {
   const date = new Date(isoDate);
-  return date.toLocaleDateString("en-US", {
+  return date.toLocaleDateString("el-GR", {
     weekday: "short",
     month: "short",
     day: "numeric",
@@ -54,10 +54,10 @@ const tagList = (tags: string | null) =>
     .filter(Boolean);
 
 const organizerOptions = [
-  { value: "all", label: "All" },
-  { value: "individual", label: "Individual" },
-  { value: "organization", label: "Organization" },
-  { value: "local authorities", label: "Local authorities" },
+  { value: "all", label: "Όλα" },
+  { value: "individual", label: "Ιδιώτης" },
+  { value: "organization", label: "Οργανισμός" },
+  { value: "local authorities", label: "Τοπικές αρχές" },
 ];
 
 export default function ListingsFilterPanel({ listings }: ListingsFilterPanelProps) {
@@ -90,14 +90,14 @@ export default function ListingsFilterPanel({ listings }: ListingsFilterPanelPro
       <div className="rounded-[1.5rem] border border-[#2563eb]/20 bg-white/90 shadow-lg">
         <div className="flex flex-col gap-2 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-[0.65rem] uppercase tracking-[0.35em] text-[#2563eb]">Discover</p>
-            <h2 className="text-2xl font-semibold text-[#0f172a]">All meetups & opportunities</h2>
+            <p className="text-[0.65rem] uppercase tracking-[0.35em] text-[#2563eb]">Ανακάλυψε</p>
+            <h2 className="text-2xl font-semibold text-[#0f172a]">Όλες οι συναντήσεις & ευκαιρίες</h2>
             <p className="text-sm text-slate-600">
-              Use the filters below to quickly narrow down events that fit your interests.
+              Χρησιμοποίησε τα φίλτρα για να βρεις γρήγορα δράσεις που σου ταιριάζουν.
             </p>
           </div>
           <span className="inline-flex items-center justify-center rounded-full bg-[#2563eb]/10 px-4 py-2 text-xs font-semibold text-[#0f172a]">
-            Showing {filteredListings.length} of {listings.length}
+            Εμφανίζονται {filteredListings.length} από {listings.length}
           </span>
         </div>
 
@@ -105,8 +105,8 @@ export default function ListingsFilterPanel({ listings }: ListingsFilterPanelPro
           <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-4 shadow-sm">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <p className="text-[0.65rem] uppercase tracking-[0.3em] text-[#2563eb]">Location</p>
-                <h3 className="text-lg font-semibold text-[#0f172a]">Search by area</h3>
+                <p className="text-[0.65rem] uppercase tracking-[0.3em] text-[#2563eb]">Τοποθεσία</p>
+                <h3 className="text-lg font-semibold text-[#0f172a]">Αναζήτηση ανά περιοχή</h3>
               </div>
               <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-xl">
                 📍
@@ -122,20 +122,20 @@ export default function ListingsFilterPanel({ listings }: ListingsFilterPanelPro
               <input
                 id="location-search"
                 type="search"
-                placeholder="Athens, Koukaki, metro stop..."
+                placeholder="Αθήνα, Κουκάκι, στάση μετρό..."
                 className="w-full bg-transparent text-sm text-[#0f172a] placeholder:text-slate-400 focus:outline-none"
                 value={locationQuery}
                 onChange={(event) => setLocationQuery(event.target.value)}
               />
             </label>
-            <p className="mt-2 text-xs text-slate-500">Works great for neighborhoods or zip codes.</p>
+            <p className="mt-2 text-xs text-slate-500">Ιδανικό για γειτονιές ή ταχυδρομικούς κώδικες.</p>
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-4 shadow-sm">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <p className="text-[0.65rem] uppercase tracking-[0.3em] text-[#2563eb]">Organizer</p>
-                <h3 className="text-lg font-semibold text-[#0f172a]">Organizer type</h3>
+                <p className="text-[0.65rem] uppercase tracking-[0.3em] text-[#2563eb]">Διοργανωτής</p>
+                <h3 className="text-lg font-semibold text-[#0f172a]">Τύπος διοργανωτή</h3>
               </div>
               <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-lg">
                 🧭
@@ -149,25 +149,25 @@ export default function ListingsFilterPanel({ listings }: ListingsFilterPanelPro
                     key={option.value}
                     type="button"
                     onClick={() => setSelectedOrganizerType(option.value)}
-                    className={`rounded-full border px-3 py-2 text-xs font-semibold transition-colors ${
+                    className={`rounded-full border px-3 py-2 text-center text-xs font-semibold transition-colors ${
                       isActive
                         ? "border-[#2563eb] bg-gradient-to-r from-[#2563eb] to-[#07d195] text-white shadow"
                         : "border-slate-200 bg-white text-[#0f172a] hover:border-[#2563eb]/50"
                     }`}
-                  >
+                    >
                     {option.label}
                   </button>
                 );
               })}
             </div>
-            <p className="mt-2 text-xs text-slate-500">Tap a pill to focus on the organizer you prefer.</p>
+            <p className="mt-2 text-xs text-slate-500">Επίλεξε κατηγορία διοργανωτή που προτιμάς.</p>
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-4 shadow-sm sm:col-span-2">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <p className="text-[0.65rem] uppercase tracking-[0.3em] text-[#2563eb]">Tags</p>
-                <h3 className="text-lg font-semibold text-[#0f172a]">Find by topic</h3>
+                <p className="text-[0.65rem] uppercase tracking-[0.3em] text-[#2563eb]">Ετικέτες</p>
+                <h3 className="text-lg font-semibold text-[#0f172a]">Βρες ανά θέμα</h3>
               </div>
               <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-lg">
                 🏷️
@@ -183,14 +183,14 @@ export default function ListingsFilterPanel({ listings }: ListingsFilterPanelPro
               <input
                 id="tag-search"
                 type="search"
-                placeholder="Clean-up, tech, education..."
+                placeholder="Καθαρισμός, τεχνολογία, εκπαίδευση..."
                 className="w-full bg-transparent text-sm text-[#0f172a] placeholder:text-slate-400 focus:outline-none"
                 value={tagQuery}
                 onChange={(event) => setTagQuery(event.target.value)}
               />
             </label>
             <p className="mt-2 text-xs text-slate-500">
-              We search across tags and keywords added by organizers.
+              Ψάχνουμε σε όλες τις ετικέτες και λέξεις-κλειδιά των διοργανωτών.
             </p>
           </div>
         </div>
@@ -212,7 +212,7 @@ export default function ListingsFilterPanel({ listings }: ListingsFilterPanelPro
                   <h3 className="text-xl font-semibold text-[#0f172a]">{listing.name}</h3>
                   <p className="text-sm text-slate-600">
                     {listing.description?.trim() ||
-                      "Join locals and create impact together across Athens neighborhoods."}
+                      "Έλα μαζί μας για να ενώσουμε δυνάμεις και να αφήσουμε θετικό αποτύπωμα στις γειτονιές της Αθήνας."}
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2 text-xs font-semibold text-slate-600">
@@ -246,8 +246,8 @@ export default function ListingsFilterPanel({ listings }: ListingsFilterPanelPro
 
         {filteredListings.length === 0 && (
           <div className="rounded-2xl border border-dashed border-[#2563eb]/40 bg-white/80 p-6 text-center text-sm text-slate-600 shadow-inner">
-            <p className="font-semibold text-[#0f172a]">No results match these filters.</p>
-            <p>Try clearing a filter or searching a nearby area.</p>
+            <p className="font-semibold text-[#0f172a]">Δεν υπάρχουν αποτελέσματα με αυτά τα φίλτρα.</p>
+            <p>Δοκίμασε να καθαρίσεις κάποιο φίλτρο ή να αναζητήσεις κοντινή περιοχή.</p>
           </div>
         )}
       </div>

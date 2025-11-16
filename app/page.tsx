@@ -63,30 +63,30 @@ export default async function Home() {
                       </div>
                       <div>
                         <h2 className="text-2xl font-semibold text-[#0f172a]">{session.user?.name || session.user?.email}</h2>
-                        <p className="text-sm text-slate-500">Community Member</p>
+                        <p className="text-sm text-slate-500">Μέλος κοινότητας</p>
                       </div>
                     </div>
                     <div className="mt-4 space-y-2 text-sm text-slate-500">
                       <div className="flex items-center gap-2">
                         <span aria-hidden>🌍</span>
-                        <span>Athens, Greece</span>
+                        <span>Αθήνα, Ελλάδα</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <span aria-hidden>🎯</span>
-                        <span>Active volunteer</span>
+                        <span>Ενεργός εθελοντής</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <span aria-hidden>💬</span>
-                        <span>"Making a difference in my community."</span>
+                        <span>«Κάνω τη διαφορά στην κοινότητά μου.»</span>
                       </div>
                     </div>
                     <div className="mt-5 grid grid-cols-2 gap-3 text-center text-xs font-semibold text-slate-600">
                       <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-3">
-                        <p className="text-[0.55rem] uppercase tracking-[0.3em] text-slate-400">Focus</p>
+                        <p className="text-[0.55rem] uppercase tracking-[0.3em] text-slate-400">Εστίαση</p>
                         <p className="text-base text-[#0f172a]">Κοινότητα</p>
                       </div>
                       <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-3">
-                        <p className="text-[0.55rem] uppercase tracking-[0.3em] text-slate-400">Points</p>
+                        <p className="text-[0.55rem] uppercase tracking-[0.3em] text-slate-400">Πόντοι</p>
                         <p className="text-base text-[#0f172a]">850</p>
                       </div>
                     </div>
@@ -101,7 +101,7 @@ export default async function Home() {
                     <h3 className="text-2xl font-semibold text-[#0f1f2b]">Παρόμοιοι Εθελοντές</h3>
                   </div>
                   <span className="rounded-full bg-white/80 px-3 py-1 text-xs uppercase tracking-wide text-[#0f2a5f]">
-                    Smart match
+                    Έξυπνη ταύτιση
                   </span>
                 </div>
                 <div className="mt-5 space-y-4">
@@ -141,14 +141,14 @@ export default async function Home() {
                 const diffHours = Math.round((listingDate.getTime() - Date.now()) / 36e5);
                 const relativeLabel =
                   diffHours === 0
-                    ? "Today"
+                    ? "Σήμερα"
                     : diffHours > 0
                       ? diffHours >= 24
-                        ? `In ${Math.round(diffHours / 24)} day(s)`
-                        : `In ${diffHours} hour(s)`
+                        ? `Σε ${Math.round(diffHours / 24)} ημέρες`
+                        : `Σε ${diffHours} ώρες`
                       : diffHours <= -24
-                        ? `${Math.abs(Math.round(diffHours / 24))} day(s) ago`
-                        : `${Math.abs(diffHours)} hour(s) ago`;
+                        ? `Πριν ${Math.abs(Math.round(diffHours / 24))} ημέρες`
+                        : `Πριν ${Math.abs(diffHours)} ώρες`;
                 return (
                   <article
                     key={listing.id}
@@ -157,7 +157,7 @@ export default async function Home() {
                     <div className="flex items-start justify-between gap-4">
                       <div>
                         <p className="text-[0.65rem] uppercase tracking-[0.4em] text-slate-500">
-                          Meetup
+                          Συνάντηση
                         </p>
                         <h4 className="text-lg font-semibold">{listing.name}</h4>
                       </div>
@@ -173,13 +173,13 @@ export default async function Home() {
                       <div className="flex items-center gap-2">
                         <span aria-hidden>🕒</span>
                         <span>
-                          {listingDate.toLocaleDateString("en-US", {
+                          {listingDate.toLocaleDateString("el-GR", {
                             weekday: "short",
                             month: "short",
                             day: "numeric",
                           })}
                           ,{" "}
-                          {listingDate.toLocaleTimeString("en-US", {
+                          {listingDate.toLocaleTimeString("el-GR", {
                             hour: "numeric",
                             minute: "2-digit",
                           })}
@@ -196,10 +196,10 @@ export default async function Home() {
             </div>
             <div className="mt-6 flex items-center justify-center gap-3">
               <Link href="/listings/new" className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#2563eb] via-[#3eb8c7] to-[#07d195] px-9 py-3 text-base font-semibold text-white shadow-lg transition-all hover:scale-[1.02]">
-                Add event
+                Πρόσθεσε εκδήλωση
               </Link>
               <Link href="/listings" className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#2563eb] via-[#3eb8c7] to-[#07d195] px-9 py-3 text-base font-semibold text-white shadow-lg transition-all hover:scale-[1.02]">
-                View more
+                Δείτε περισσότερα
               </Link>
             </div>
           </div>
@@ -207,7 +207,7 @@ export default async function Home() {
           {listings.length === 0 && (
             <div className="py-12 text-center">
               <p className="text-xl text-[#0f172a] dark:text-gray-200">
-                No listings found. Run the seed script to add sample listings.
+                Δεν βρέθηκαν ευκαιρίες. Τρέξτε το seed script για να προστεθούν δείγματα.
               </p>
             </div>
           )}

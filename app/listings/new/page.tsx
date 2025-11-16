@@ -33,7 +33,7 @@ export default function NewListingPage() {
       });
       const dataRes = await res.json();
       if (!res.ok) {
-        setError(dataRes.error || "Something went wrong");
+        setError(dataRes.error || "Κάτι πήγε στραβά");
         setLoading(false);
         return;
       }
@@ -41,7 +41,7 @@ export default function NewListingPage() {
       router.push("/");
       router.refresh();
     } catch {
-      setError("Something went wrong");
+      setError("Κάτι πήγε στραβά");
       setLoading(false);
     }
   };
@@ -132,7 +132,7 @@ export default function NewListingPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-2xl bg-[#b4d8cf] py-3 text-lg font-semibold text-[#1f1f1f] hover:bg-[#a9d0c7]"
+            className="w-full rounded-2xl bg-[#b4d8cf] py-3 text-center text-lg font-semibold text-[#1f1f1f] hover:bg-[#a9d0c7]"
           >
             {loading ? "Δημιουργία..." : "Δημιουργία εκδήλωσης"}
           </button>
@@ -141,4 +141,3 @@ export default function NewListingPage() {
     </div>
   );
 }
-
