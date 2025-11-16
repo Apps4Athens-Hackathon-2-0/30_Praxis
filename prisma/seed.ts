@@ -8,8 +8,8 @@ async function main() {
 
   const user = await prisma.user.create({
     data: {
-      name: "Demo User",
-      email: "demo@athensmeet.com",
+      name: "AnastasiaMauridou",
+      email: "anMaurid@gmail.com",
       password: "password123",
       job: "Community Organizer",
       type: "public",
